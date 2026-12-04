@@ -13,9 +13,9 @@
     --muted: #64748b;
     --accent: #2563eb;
     --accent-2: #1d4ed8;
-    --ok-bg: #ecfdf5; --ok-tx: #047857; --ok-bd: #a7f3d0;
-    --bad-bg: #fef2f2; --bad-tx: #b91c1c; --bad-bd: #fecaca;
-    --warn-bg: #fffbeb; --warn-tx: #b45309; --warn-bd: #fde68a;
+    --warn-bg: #fffbeb;
+    --warn-tx: #b45309;
+    --warn-bd: #fde68a;
   }
   * { box-sizing: border-box; }
   body {
@@ -26,96 +26,139 @@
     line-height: 1.65;
   }
   .container { max-width: 1080px; margin: 0 auto; padding: 36px 20px 80px; }
-  header { margin-bottom: 24px; }
+  header { margin-bottom: 22px; }
   h1 { font-size: 28px; margin: 0 0 6px; font-weight: 800; letter-spacing: -0.5px; }
   .sub { color: var(--muted); font-size: 14.5px; margin: 0; }
   .toolbar {
-    display: flex; gap: 10px; margin: 24px 0 20px; flex-wrap: wrap;
+    display: flex; gap: 10px; margin: 22px 0 20px;
     position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 10;
   }
   .toolbar input {
-    flex: 1; min-width: 220px;
+    flex: 1;
     padding: 11px 14px;
     border: 1px solid var(--border);
     border-radius: 10px;
-    font-size: 15px; outline: none; background: var(--card);
+    font-size: 15px;
+    outline: none;
+    background: var(--card);
   }
   .toolbar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
-  .toolbar button {
-    padding: 11px 18px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--card);
-    font-size: 14px; font-weight: 600; cursor: pointer;
-    color: var(--text);
-  }
-  .toolbar button:hover { background: #f1f5f9; }
+
   .card {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 0;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 20px 22px;
     margin-bottom: 16px;
     transition: box-shadow 0.2s, border-color 0.2s;
   }
   .card:hover { box-shadow: 0 6px 22px rgba(15,23,42,0.07); border-color: #d1d5db; }
-  .card-top {
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    margin-bottom: 10px;
+
+  .card-left {
+    padding: 20px 22px;
+    min-width: 0;
   }
-  .title { font-size: 19px; font-weight: 700; margin: 0; flex: 1; min-width: 120px; }
-  .id-badge {
-    font-size: 12.5px; color: var(--muted);
-    background: #f1f5f9; padding: 3px 10px; border-radius: 999px;
-    font-variant-numeric: tabular-nums; font-family: ui-monospace, Menlo, monospace;
+  .card-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 8px;
+    padding: 20px 22px;
+    border-left: 1px solid var(--border);
   }
-  .status-box { display: flex; gap: 6px; flex-wrap: wrap; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
-    border: 1px solid transparent;
+
+  .title {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    letter-spacing: -0.2px;
   }
-  .badge-ok  { background: var(--ok-bg);   color: var(--ok-tx);   border-color: var(--ok-bd); }
-  .badge-bad { background: var(--bad-bg);  color: var(--bad-tx);  border-color: var(--bad-bd); }
   .excerpt {
-    color: #374151; font-size: 14px;
-    white-space: pre-wrap; overflow: hidden;
-    max-height: 96px; position: relative; margin-bottom: 14px;
+    color: #374151;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow: hidden;
+    max-height: 110px;
+    position: relative;
+    margin-bottom: 14px;
   }
   .excerpt::after {
-    content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 32px;
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 32px;
     background: linear-gradient(transparent, var(--card));
   }
-  .excerpt.loading { color: var(--muted); font-style: italic; }
-  .excerpt.loading::after { display: none; }
-  .warn {
-    background: var(--warn-bg); color: var(--warn-tx);
-    border: 1px solid var(--warn-bd);
-    padding: 10px 14px; border-radius: 10px; font-size: 13.5px;
-    margin-bottom: 12px;
-  }
-  .warn div + div { margin-top: 4px; }
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
   .btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 9px 16px; border-radius: 9px;
-    font-size: 14px; font-weight: 600; text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
     transition: background 0.2s, transform 0.05s;
+    cursor: pointer;
+    border: none;
   }
   .btn:active { transform: scale(0.98); }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: var(--accent-2); }
-  .btn-secondary { background: #f1f5f9; color: #374151; }
+  .btn-secondary {
+    background: #f1f5f9;
+    color: #374151;
+    align-self: flex-start;
+  }
   .btn-secondary:hover { background: #e2e8f0; }
-  .btn-warn { background: #f59e0b; }
-  .btn-warn:hover { background: #d97706; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 14px 16px;
+    font-size: 15px;
+    text-align: center;
+  }
+  .btn-primary:hover { background: var(--accent-2); }
   .btn .ext { font-size: 12px; opacity: 0.85; font-weight: 400; }
-  .empty { text-align: center; color: var(--muted); padding: 70px 0; font-size: 15px; }
-  @media (max-width: 640px) {
+
+  .miss {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    background: #f1f5f9;
+    padding: 12px;
+    border-radius: 9px;
+  }
+  .warn {
+    background: var(--warn-bg);
+    color: var(--warn-tx);
+    border: 1px solid var(--warn-bd);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    margin-top: 6px;
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 70px 0;
+    font-size: 15px;
+  }
+
+  @media (max-width: 720px) {
     .container { padding: 22px 14px 60px; }
     h1 { font-size: 23px; }
-    .card { padding: 16px; }
-    .btn { flex: 1; justify-content: center; }
+    .card { grid-template-columns: 1fr; }
+    .card-right {
+      border-left: none;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .btn-secondary { align-self: stretch; }
   }
 </style>
 </head>
@@ -123,39 +166,33 @@
   <div class="container">
     <header>
       <h1>页面导航</h1>
-      <p class="sub">按月份倒序 · md 图文摘录 · html 独立页面 · 自动检测文件状态</p>
+      <p class="sub">左侧 md 摘记预览 · 右侧打开独立 html 页面 · 按月倒序</p>
     </header>
 
     <div class="toolbar">
       <input id="search" type="search" placeholder="搜索标题或期号，例如 202612">
-      <button id="recheck">重新检测</button>
     </div>
 
     <div id="list"><div class="empty">加载中…</div></div>
   </div>
 
 <script>
-const listEl  = document.getElementById('list');
+const listEl = document.getElementById('list');
 const searchEl = document.getElementById('search');
 let allPages = [];
 
-/* ---------- 工具函数 ---------- */
+/* ---------- 工具 ---------- */
 
-async function fetchText(url) {
-  try {
-    const r = await fetch(url, { cache: 'no-store' });
-    if (!r.ok) return { ok: false, status: r.status, url };
-    const text = await r.text();
-    return { ok: true, text, url };
-  } catch (e) {
-    return { ok: false, error: String(e), url };
-  }
+function fetchText(url) {
+  return fetch(url, { cache: 'no-store' })
+    .then(r => r.ok ? r.text().then(text => ({ ok: true, text })) : { ok: false, status: r.status })
+    .catch(e => ({ ok: false, error: String(e) }));
 }
 
 function detectType(text) {
   const head = text.trim().slice(0, 500);
   if (/^<!DOCTYPE/i.test(head) || /<html[\s>]/i.test(head)) return 'html';
-  if (/^#\s/.test(head) || /^---/.test(head) || /^!\[/.test(head)) return 'md';
+  if (/^#\s/.test(head) || /^---/.test(head)) return 'md';
   return 'unknown';
 }
 
@@ -177,162 +214,126 @@ function extractExcerpt(text) {
     .trim();
 }
 
-function makeBadge(label, ok, detail) {
-  const s = document.createElement('span');
-  s.className = 'badge ' + (ok ? 'badge-ok' : 'badge-bad');
-  s.textContent = (ok ? '✓ ' : '✗ ') + label;
-  if (detail) s.title = detail;
-  return s;
-}
+/* ---------- 渲染 ---------- */
 
-/* ---------- 渲染单个条目 ---------- */
-
-async function renderPage(p) {
-  const htmlUrl = p.html || (p.id + '.html');
-  const mdUrl   = p.md   || (p.id + '.md');
-
-  const card = document.createElement('div');
-  card.className = 'card';
-
-  /* 顶部：标题 + id + 状态 */
-  const top = document.createElement('div');
-  top.className = 'card-top';
-
-  const titleEl = document.createElement('h2');
-  titleEl.className = 'title';
-  titleEl.textContent = p.title || p.id;
-
-  const idBadge = document.createElement('span');
-  idBadge.className = 'id-badge';
-  idBadge.textContent = p.id;
-
-  const statusBox = document.createElement('div');
-  statusBox.className = 'status-box';
-  statusBox.textContent = '检测中…';
-
-  top.append(titleEl, idBadge, statusBox);
-
-  /* 摘录 */
-  const excerpt = document.createElement('div');
-  excerpt.className = 'excerpt loading';
-  excerpt.textContent = '加载摘录中…';
-
-  /* 按钮 */
-  const actions = document.createElement('div');
-  actions.className = 'actions';
-
-  const htmlLink = document.createElement('a');
-  htmlLink.className = 'btn btn-primary';
-  htmlLink.href = htmlUrl;
-  htmlLink.innerHTML = '打开 ' + htmlUrl + ' <span class="ext">↗</span>';
-
-  const mdLink = document.createElement('a');
-  mdLink.className = 'btn btn-secondary';
-  mdLink.href = mdUrl;
-  mdLink.target = '_blank';
-  mdLink.textContent = '查看 ' + mdUrl;
-
-  actions.append(htmlLink, mdLink);
-  card.append(top, excerpt, actions);
-  listEl.appendChild(card);
-
-  /* 并行读取 md / html */
-  const [mdR, htmlR] = await Promise.all([fetchText(mdUrl), fetchText(htmlUrl)]);
-
-  /* md 处理 */
-  let mdType = null;
-  if (mdR.ok) {
-    mdType = detectType(mdR.text);
-    const t = extractTitle(mdR.text);
-    if (t) titleEl.textContent = t;
-    const ex = extractExcerpt(mdR.text);
-    excerpt.classList.remove('loading');
-    excerpt.textContent = ex.slice(0, 340) + (ex.length > 340 ? '…' : '');
-  } else {
-    excerpt.classList.remove('loading');
-    excerpt.textContent = '（未找到 ' + mdUrl + '）';
-  }
-
-  /* html 处理 */
-  let htmlType = null;
-  if (htmlR.ok) htmlType = detectType(htmlR.text);
-
-  /* 状态徽章 */
-  statusBox.innerHTML = '';
-  statusBox.appendChild(makeBadge(
-    'md',
-    mdR.ok,
-    mdR.ok ? '存在' : (mdR.status ? 'HTTP ' + mdR.status : (mdR.error || '请求失败'))
-  ));
-  statusBox.appendChild(makeBadge(
-    'html',
-    htmlR.ok,
-    htmlR.ok ? '存在' : (htmlR.status ? 'HTTP ' + htmlR.status : (htmlR.error || '请求失败'))
-  ));
-
-  /* 内容类型校验 + 警告 */
-  const warnings = [];
-  if (mdR.ok && mdType && mdType !== 'md') {
-    warnings.push('⚠️ ' + mdUrl + ' 内容是「' + mdType + '」，不是 md 文本，请检查该文件内容');
-  }
-  if (htmlR.ok && htmlType && htmlType !== 'html') {
-    warnings.push('⚠️ ' + htmlUrl + ' 内容是「' + htmlType + '」，不是 HTML 页面，请用你的独立页面代码替换它');
-    htmlLink.classList.remove('btn-primary');
-    htmlLink.classList.add('btn-warn');
-  }
-  if (htmlR.ok && mdR.ok && htmlR.text.trim() === mdR.text.trim()) {
-    warnings.push('⚠️ ' + mdUrl + ' 和 ' + htmlUrl + ' 内容完全相同，可能上传时贴错了文件');
-  }
-
-  if (warnings.length) {
-    const warn = document.createElement('div');
-    warn.className = 'warn';
-    warn.innerHTML = warnings.map(w => '<div>' + w + '</div>').join('');
-    card.insertBefore(warn, actions);
-  }
-}
-
-/* ---------- 列表渲染 ---------- */
-
-async function render(pages) {
+function render(pages) {
   listEl.innerHTML = '';
   if (!pages.length) {
-    listEl.innerHTML = '<div class="empty">没有匹配的页面</div>';
+    listEl.innerHTML = '<div class="empty">没有可显示的页面</div>';
     return;
   }
-  const sorted = [...pages].sort((a, b) => String(b.id).localeCompare(String(a.id)));
-  for (const p of sorted) {
-    await renderPage(p);
-  }
-}
 
-function filter() {
-  const q = searchEl.value.trim().toLowerCase();
-  if (!q) { render(allPages); return; }
-  render(allPages.filter(p =>
-    p.id.toLowerCase().includes(q) ||
-    (p.title && p.title.toLowerCase().includes(q))
-  ));
+  pages.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    /* 左栏 */
+    const left = document.createElement('div');
+    left.className = 'card-left';
+
+    const title = document.createElement('h2');
+    title.className = 'title';
+    title.textContent = p.title || p.id;
+    left.appendChild(title);
+
+    const excerpt = document.createElement('div');
+    excerpt.className = 'excerpt';
+    const ex = extractExcerpt(p.mdText);
+    excerpt.textContent = ex.slice(0, 400) + (ex.length > 400 ? '…' : '');
+    left.appendChild(excerpt);
+
+    const noteLink = document.createElement('a');
+    noteLink.className = 'btn btn-secondary';
+    noteLink.href = p.mdUrl;
+    noteLink.target = '_blank';
+    noteLink.textContent = '打开摘记';
+    left.appendChild(noteLink);
+
+    /* 右栏 */
+    const right = document.createElement('div');
+    right.className = 'card-right';
+
+    if (p.htmlExists) {
+      const htmlLink = document.createElement('a');
+      htmlLink.className = 'btn btn-primary';
+      htmlLink.href = p.htmlUrl;
+      htmlLink.innerHTML = '打开 ' + p.htmlUrl + ' <span class="ext">↗</span>';
+      right.appendChild(htmlLink);
+
+      if (p.htmlType === 'md') {
+        const warn = document.createElement('div');
+        warn.className = 'warn';
+        warn.textContent = '⚠️ 该文件内容是 md 文本，不是 html 页面，请检查';
+        right.appendChild(warn);
+      }
+    } else {
+      const miss = document.createElement('div');
+      miss.className = 'miss';
+      miss.textContent = '未找到 ' + p.htmlUrl;
+      right.appendChild(miss);
+    }
+
+    card.appendChild(left);
+    card.appendChild(right);
+    listEl.appendChild(card);
+  });
 }
 
 /* ---------- 启动 ---------- */
 
 async function boot() {
   listEl.innerHTML = '<div class="empty">加载中…</div>';
+
   try {
     const r = await fetch('manifest.json', { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
-    allPages = data.pages || [];
-    await render(allPages);
+    const pages = data.pages || [];
+
+    /* 并行加载所有 md 和 html */
+    const results = await Promise.all(pages.map(async p => {
+      const mdUrl   = p.md   || (p.id + '.md');
+      const htmlUrl = p.html || (p.id + '.html');
+
+      const [mdR, htmlR] = await Promise.all([fetchText(mdUrl), fetchText(htmlUrl)]);
+
+      /* md 不存在 → 跳过此条 */
+      if (!mdR.ok) return null;
+
+      return {
+        id: p.id,
+        title: p.title || extractTitle(mdR.text) || p.id,
+        mdUrl,
+        mdText: mdR.text,
+        htmlUrl,
+        htmlExists: htmlR.ok,
+        htmlType: htmlR.ok ? detectType(htmlR.text) : null
+      };
+    }));
+
+    /* 过滤掉 md 不存在的 + 按 id 倒序 */
+    allPages = results
+      .filter(Boolean)
+      .sort((a, b) => String(b.id).localeCompare(String(a.id)));
+
+    render(allPages);
   } catch (e) {
     listEl.innerHTML = '<div class="empty">manifest.json 加载失败：' + String(e) +
-      '<br><br>请确认 manifest.json 在仓库根目录、和 index.html 同级。</div>';
+      '<br>请确认 manifest.json 在仓库根目录，和 index.html 同级。</div>';
   }
 }
 
-searchEl.addEventListener('input', filter);
-document.getElementById('recheck').addEventListener('click', boot);
+/* ---------- 搜索 ---------- */
+
+searchEl.addEventListener('input', () => {
+  const q = searchEl.value.trim().toLowerCase();
+  if (!q) { render(allPages); return; }
+  render(allPages.filter(p =>
+    p.id.toLowerCase().includes(q) ||
+    p.title.toLowerCase().includes(q)
+  ));
+});
+
 boot();
 </script>
 </body>

@@ -49,10 +49,10 @@
   .title { font-size: 19px; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.2px; }
   .excerpt {
     color: #374151; font-size: 14px; white-space: pre-wrap;
-    overflow: hidden; max-height: 130px; position: relative;
+    overflow: hidden; max-height: 180px; position: relative;
   }
   .excerpt::after {
-    content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 32px;
+    content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 40px;
     background: linear-gradient(transparent, var(--card));
   }
 
@@ -66,8 +66,11 @@
   }
   .btn-primary:hover { background: var(--accent-2); }
   .btn-primary:active { transform: scale(0.98); }
-  .btn-primary .ext { font-size: 12px; opacity: 0.85; font-weight: 400; }
 
+  .file-hint {
+    text-align: center; font-size: 12px; color: var(--muted);
+    margin-top: 6px; font-family: ui-monospace, Menlo, monospace;
+  }
   .miss {
     text-align: center; font-size: 13px; color: var(--muted);
     background: #f1f5f9; padding: 12px; border-radius: 9px;
@@ -76,7 +79,7 @@
     background: var(--warn-bg); color: var(--warn-tx);
     border: 1px solid var(--warn-bd);
     padding: 8px 12px; border-radius: 8px;
-    font-size: 12.5px; margin-top: 6px;
+    font-size: 12.5px; margin-top: 6px; line-height: 1.5;
   }
   .empty { text-align: center; color: var(--muted); padding: 70px 0; font-size: 15px; }
 
@@ -93,7 +96,7 @@
 <body>
   <div class="container">
     <h1>页面导航</h1>
-    <p class="sub">左侧 md 摘录 · 右侧打开独立 html 页面 · 按月倒序</p>
+    <p class="sub">左侧 md 摘录预览 · 右侧访问独立 html 页面 · 按月倒序</p>
 
     <div class="toolbar">
       <input id="search" type="search" placeholder="搜索标题或期号，例如 202612">
@@ -149,7 +152,7 @@ function render(pages) {
     const card = document.createElement('div');
     card.className = 'card';
 
-    /* 左栏：标题 + md 摘录（纯文字，无按钮） */
+    /* 左栏：标题 + md 摘录，无任何按钮 */
     const left = document.createElement('div');
     left.className = 'card-left';
     const title = document.createElement('h2');
@@ -158,10 +161,10 @@ function render(pages) {
     const excerpt = document.createElement('div');
     excerpt.className = 'excerpt';
     const ex = extractExcerpt(p.mdText);
-    excerpt.textContent = ex.slice(0, 500) + (ex.length > 500 ? '…' : '');
+    excerpt.textContent = ex.slice(0, 600) + (ex.length > 600 ? '…' : '');
     left.append(title, excerpt);
 
-    /* 右栏：只放一个按钮，指向 html */
+    /* 右栏：一个按钮「访问独立页面」 */
     const right = document.createElement('div');
     right.className = 'card-right';
 
@@ -169,12 +172,18 @@ function render(pages) {
       const a = document.createElement('a');
       a.className = 'btn-primary';
       a.href = p.htmlUrl;
-      a.innerHTML = '打开 ' + p.htmlUrl + ' <span class="ext">↗</span>';
+      a.textContent = '访问独立页面';
       right.appendChild(a);
+
+      const hint = document.createElement('div');
+      hint.className = 'file-hint';
+      hint.textContent = p.htmlUrl;
+      right.appendChild(hint);
+
       if (p.htmlType === 'md') {
         const w = document.createElement('div');
         w.className = 'warn';
-        w.textContent = '⚠️ 此文件内容是 md 文本，不是独立 html 页面，需替换';
+        w.textContent = '⚠️ 该 html 文件内容实际是 md 文本，请用独立页面代码替换它';
         right.appendChild(w);
       }
     } else {
@@ -201,7 +210,7 @@ async function boot() {
       const mdUrl   = p.md   || (p.id + '.md');
       const htmlUrl = p.html || (p.id + '.html');
       const [mdR, htmlR] = await Promise.all([fetchText(mdUrl), fetchText(htmlUrl)]);
-      if (!mdR.ok) return null;                // md 不存在 → 跳过
+      if (!mdR.ok) return null;
       return {
         id: p.id,
         title: p.title || extractTitle(mdR.text) || p.id,

@@ -8,7 +8,7 @@
   :root {
     --bg: #f5f7fa; --card: #fff; --border: #e3e8ef;
     --text: #0f172a; --muted: #64748b;
-    --accent: #2563eb;
+    --accent: #2563eb; --accent-2: #1d4ed8;
     --go: #059669; --go-2: #047857;
   }
   * { box-sizing: border-box; }
@@ -17,16 +17,17 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     background: var(--bg); color: var(--text); line-height: 1.65;
   }
-  .container { max-width: 1100px; margin: 0 auto; padding: 32px 20px 70px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 20px 70px; }
   h1 { font-size: 28px; margin: 0 0 6px; font-weight: 800; }
   .sub { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; }
+
   .toolbar { display: flex; margin: 18px 0 16px; position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 10; }
   .toolbar input { flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; outline: none; background: var(--card); }
   .toolbar input:focus { border-color: var(--accent); }
 
   .card {
     display: grid;
-    grid-template-columns: 1fr 160px;
+    grid-template-columns: 1fr 200px 150px;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
@@ -37,17 +38,39 @@
   }
   .card:hover { box-shadow: 0 6px 22px rgba(15,23,42,0.07); }
 
+  /* 左：标题 + md 摘录 */
   .card-left { padding: 16px 20px; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
   .title { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
   .excerpt {
     color: #374151; font-size: 13.5px; white-space: pre-wrap;
-    overflow: hidden; max-height: 92px; position: relative;
+    overflow: hidden; max-height: 88px; position: relative;
   }
   .excerpt::after {
     content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 28px;
     background: linear-gradient(transparent, var(--card));
   }
 
+  /* 中：打开 202612.html（md 渲染版） */
+  .card-mid {
+    display: flex; flex-direction: column; justify-content: center; align-items: stretch;
+    gap: 6px; padding: 16px; border-left: 1px solid var(--border);
+  }
+  .btn-mid {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    padding: 10px 12px; border-radius: 9px;
+    background: var(--accent); color: #fff;
+    font-size: 13.5px; font-weight: 700; text-decoration: none;
+    text-align: center; word-break: break-all;
+    transition: background 0.2s;
+  }
+  .btn-mid:hover { background: var(--accent-2); }
+  .file-hint {
+    text-align: center; font-size: 11px; color: var(--muted);
+    font-family: ui-monospace, Menlo, monospace;
+    word-break: break-all;
+  }
+
+  /* 右：正方形按钮 → 202612p.html */
   .card-right {
     display: flex; align-items: center; justify-content: center;
     padding: 14px; border-left: 1px solid var(--border);
@@ -72,9 +95,9 @@
 
   .empty { text-align: center; color: var(--muted); padding: 70px 0; font-size: 15px; }
 
-  @media (max-width: 720px) {
+  @media (max-width: 820px) {
     .card { grid-template-columns: 1fr; min-height: auto; }
-    .card-right { border-left: none; border-top: 1px solid var(--border); }
+    .card-mid, .card-right { border-left: none; border-top: 1px solid var(--border); }
     .btn-go { aspect-ratio: auto; padding: 14px; flex-direction: row; gap: 8px; }
     .btn-go .arrow { font-size: 16px; }
   }
@@ -83,7 +106,7 @@
 <body>
   <div class="container">
     <h1>页面导航</h1>
-    <p class="sub">左侧 md 摘录预览 · 右侧方形按钮访问独立页面 · 按月倒序</p>
+    <p class="sub">左侧 md 摘录 · 中间打开 md 渲染版 html · 右侧访问独立页面 · 按月倒序</p>
 
     <div class="toolbar">
       <input id="search" type="search" placeholder="搜索标题或期号，例如 202612">
@@ -144,16 +167,28 @@ function render(pages) {
     excerpt.textContent = ex.slice(0, 420) + (ex.length > 420 ? '…' : '');
     left.append(title, excerpt);
 
-    /* 右：正方形按钮 → idp.html */
+    /* 中：按钮1 → 202612.html（md 渲染版） */
+    const mid = document.createElement('div');
+    mid.className = 'card-mid';
+    const aMid = document.createElement('a');
+    aMid.className = 'btn-mid';
+    aMid.href = p.htmlUrl;
+    aMid.innerHTML = '打开 ' + p.htmlUrl + ' ↗';
+    const hint = document.createElement('div');
+    hint.className = 'file-hint';
+    hint.textContent = p.htmlUrl;
+    mid.append(aMid, hint);
+
+    /* 右：按钮2 → 202612p.html（独立页面） */
     const right = document.createElement('div');
     right.className = 'card-right';
     const aGo = document.createElement('a');
     aGo.className = 'btn-go';
     aGo.href = p.pUrl;
-    aGo.innerHTML = '<span class="arrow">↗</span><span>访问独立页面</span><span class="label">' + p.pUrl + '</span>';
+    aGo.innerHTML = '<span class="arrow">↗</span><span>开启新页面</span><span class="label">' + p.pUrl + '</span>';
     right.appendChild(aGo);
 
-    card.append(left, right);
+    card.append(left, mid, right);
     listEl.appendChild(card);
   });
 }
@@ -169,11 +204,12 @@ async function boot() {
     const results = await Promise.all(pages.map(async p => {
       const mdUrl = p.md || (p.id + '.md');
       const mdR = await fetchText(mdUrl);
-      if (!mdR.ok) return null;
+      if (!mdR.ok) return null;   // md 不存在 → 跳过整条
       return {
         id: p.id,
         title: p.title || extractTitle(mdR.text) || p.id,
         mdText: mdR.text,
+        htmlUrl: p.html || (p.id + '.html'),
         pUrl: p.p || (p.id + 'p.html')
       };
     }));

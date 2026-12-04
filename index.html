@@ -6,168 +6,94 @@
 <title>页面导航</title>
 <style>
   :root {
-    --bg: #f5f7fa;
-    --card: #fff;
-    --border: #e3e8ef;
-    --text: #0f172a;
-    --muted: #64748b;
-    --accent: #2563eb;
-    --accent-2: #1d4ed8;
-    --warn-bg: #fffbeb;
-    --warn-tx: #b45309;
-    --warn-bd: #fde68a;
+    --bg: #f5f7fa; --card: #fff; --border: #e3e8ef;
+    --text: #0f172a; --muted: #64748b;
+    --accent: #2563eb; --accent-2: #1d4ed8;
+    --warn-bg: #fffbeb; --warn-tx: #b45309; --warn-bd: #fde68a;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
+    background: var(--bg); color: var(--text); line-height: 1.65;
   }
   .container { max-width: 1080px; margin: 0 auto; padding: 36px 20px 80px; }
-  header { margin-bottom: 22px; }
   h1 { font-size: 28px; margin: 0 0 6px; font-weight: 800; letter-spacing: -0.5px; }
-  .sub { color: var(--muted); font-size: 14.5px; margin: 0; }
+  .sub { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; }
+
   .toolbar {
-    display: flex; gap: 10px; margin: 22px 0 20px;
+    display: flex; margin: 22px 0 20px;
     position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 10;
   }
   .toolbar input {
-    flex: 1;
-    padding: 11px 14px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-size: 15px;
-    outline: none;
-    background: var(--card);
+    flex: 1; padding: 11px 14px;
+    border: 1px solid var(--border); border-radius: 10px;
+    font-size: 15px; outline: none; background: var(--card);
   }
   .toolbar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
 
   .card {
-    display: grid;
-    grid-template-columns: 1fr 220px;
-    gap: 0;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    margin-bottom: 16px;
+    display: grid; grid-template-columns: 1fr 230px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; margin-bottom: 16px;
     transition: box-shadow 0.2s, border-color 0.2s;
   }
   .card:hover { box-shadow: 0 6px 22px rgba(15,23,42,0.07); border-color: #d1d5db; }
 
-  .card-left {
-    padding: 20px 22px;
-    min-width: 0;
-  }
+  .card-left { padding: 20px 22px; min-width: 0; }
   .card-right {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    gap: 8px;
-    padding: 20px 22px;
-    border-left: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 8px; padding: 20px 22px; border-left: 1px solid var(--border);
   }
 
-  .title {
-    font-size: 19px;
-    font-weight: 700;
-    margin: 0 0 10px;
-    letter-spacing: -0.2px;
-  }
+  .title { font-size: 19px; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.2px; }
   .excerpt {
-    color: #374151;
-    font-size: 14px;
-    white-space: pre-wrap;
-    overflow: hidden;
-    max-height: 110px;
-    position: relative;
-    margin-bottom: 14px;
+    color: #374151; font-size: 14px; white-space: pre-wrap;
+    overflow: hidden; max-height: 130px; position: relative;
   }
   .excerpt::after {
-    content: "";
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 32px;
+    content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 32px;
     background: linear-gradient(transparent, var(--card));
   }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 9px 16px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.2s, transform 0.05s;
-    cursor: pointer;
-    border: none;
-  }
-  .btn:active { transform: scale(0.98); }
-  .btn-secondary {
-    background: #f1f5f9;
-    color: #374151;
-    align-self: flex-start;
-  }
-  .btn-secondary:hover { background: #e2e8f0; }
   .btn-primary {
-    background: var(--accent);
-    color: #fff;
-    padding: 14px 16px;
-    font-size: 15px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 14px 16px; border-radius: 10px;
+    background: var(--accent); color: #fff;
+    font-size: 15px; font-weight: 700; text-decoration: none;
+    transition: background 0.2s, transform 0.05s;
     text-align: center;
   }
   .btn-primary:hover { background: var(--accent-2); }
-  .btn .ext { font-size: 12px; opacity: 0.85; font-weight: 400; }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary .ext { font-size: 12px; opacity: 0.85; font-weight: 400; }
 
   .miss {
-    text-align: center;
-    font-size: 13px;
-    color: var(--muted);
-    background: #f1f5f9;
-    padding: 12px;
-    border-radius: 9px;
+    text-align: center; font-size: 13px; color: var(--muted);
+    background: #f1f5f9; padding: 12px; border-radius: 9px;
   }
   .warn {
-    background: var(--warn-bg);
-    color: var(--warn-tx);
+    background: var(--warn-bg); color: var(--warn-tx);
     border: 1px solid var(--warn-bd);
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 12.5px;
-    margin-top: 6px;
+    padding: 8px 12px; border-radius: 8px;
+    font-size: 12.5px; margin-top: 6px;
   }
-
-  .empty {
-    text-align: center;
-    color: var(--muted);
-    padding: 70px 0;
-    font-size: 15px;
-  }
+  .empty { text-align: center; color: var(--muted); padding: 70px 0; font-size: 15px; }
 
   @media (max-width: 720px) {
     .container { padding: 22px 14px 60px; }
     h1 { font-size: 23px; }
     .card { grid-template-columns: 1fr; }
     .card-right {
-      border-left: none;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
+      border-left: none; border-top: 1px solid var(--border); padding-top: 16px;
     }
-    .btn-secondary { align-self: stretch; }
   }
 </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>页面导航</h1>
-      <p class="sub">左侧 md 摘记预览 · 右侧打开独立 html 页面 · 按月倒序</p>
-    </header>
+    <h1>页面导航</h1>
+    <p class="sub">左侧 md 摘录 · 右侧打开独立 html 页面 · 按月倒序</p>
 
     <div class="toolbar">
       <input id="search" type="search" placeholder="搜索标题或期号，例如 202612">
@@ -180,8 +106,6 @@
 const listEl = document.getElementById('list');
 const searchEl = document.getElementById('search');
 let allPages = [];
-
-/* ---------- 工具 ---------- */
 
 function fetchText(url) {
   return fetch(url, { cache: 'no-store' })
@@ -214,8 +138,6 @@ function extractExcerpt(text) {
     .trim();
 }
 
-/* ---------- 渲染 ---------- */
-
 function render(pages) {
   listEl.innerHTML = '';
   if (!pages.length) {
@@ -227,44 +149,33 @@ function render(pages) {
     const card = document.createElement('div');
     card.className = 'card';
 
-    /* 左栏 */
+    /* 左栏：标题 + md 摘录（纯文字，无按钮） */
     const left = document.createElement('div');
     left.className = 'card-left';
-
     const title = document.createElement('h2');
     title.className = 'title';
-    title.textContent = p.title || p.id;
-    left.appendChild(title);
-
+    title.textContent = p.title;
     const excerpt = document.createElement('div');
     excerpt.className = 'excerpt';
     const ex = extractExcerpt(p.mdText);
-    excerpt.textContent = ex.slice(0, 400) + (ex.length > 400 ? '…' : '');
-    left.appendChild(excerpt);
+    excerpt.textContent = ex.slice(0, 500) + (ex.length > 500 ? '…' : '');
+    left.append(title, excerpt);
 
-    const noteLink = document.createElement('a');
-    noteLink.className = 'btn btn-secondary';
-    noteLink.href = p.mdUrl;
-    noteLink.target = '_blank';
-    noteLink.textContent = '打开摘记';
-    left.appendChild(noteLink);
-
-    /* 右栏 */
+    /* 右栏：只放一个按钮，指向 html */
     const right = document.createElement('div');
     right.className = 'card-right';
 
     if (p.htmlExists) {
-      const htmlLink = document.createElement('a');
-      htmlLink.className = 'btn btn-primary';
-      htmlLink.href = p.htmlUrl;
-      htmlLink.innerHTML = '打开 ' + p.htmlUrl + ' <span class="ext">↗</span>';
-      right.appendChild(htmlLink);
-
+      const a = document.createElement('a');
+      a.className = 'btn-primary';
+      a.href = p.htmlUrl;
+      a.innerHTML = '打开 ' + p.htmlUrl + ' <span class="ext">↗</span>';
+      right.appendChild(a);
       if (p.htmlType === 'md') {
-        const warn = document.createElement('div');
-        warn.className = 'warn';
-        warn.textContent = '⚠️ 该文件内容是 md 文本，不是 html 页面，请检查';
-        right.appendChild(warn);
+        const w = document.createElement('div');
+        w.className = 'warn';
+        w.textContent = '⚠️ 此文件内容是 md 文本，不是独立 html 页面，需替换';
+        right.appendChild(w);
       }
     } else {
       const miss = document.createElement('div');
@@ -273,37 +184,27 @@ function render(pages) {
       right.appendChild(miss);
     }
 
-    card.appendChild(left);
-    card.appendChild(right);
+    card.append(left, right);
     listEl.appendChild(card);
   });
 }
 
-/* ---------- 启动 ---------- */
-
 async function boot() {
   listEl.innerHTML = '<div class="empty">加载中…</div>';
-
   try {
     const r = await fetch('manifest.json', { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
     const pages = data.pages || [];
 
-    /* 并行加载所有 md 和 html */
     const results = await Promise.all(pages.map(async p => {
       const mdUrl   = p.md   || (p.id + '.md');
       const htmlUrl = p.html || (p.id + '.html');
-
       const [mdR, htmlR] = await Promise.all([fetchText(mdUrl), fetchText(htmlUrl)]);
-
-      /* md 不存在 → 跳过此条 */
-      if (!mdR.ok) return null;
-
+      if (!mdR.ok) return null;                // md 不存在 → 跳过
       return {
         id: p.id,
         title: p.title || extractTitle(mdR.text) || p.id,
-        mdUrl,
         mdText: mdR.text,
         htmlUrl,
         htmlExists: htmlR.ok,
@@ -311,26 +212,19 @@ async function boot() {
       };
     }));
 
-    /* 过滤掉 md 不存在的 + 按 id 倒序 */
-    allPages = results
-      .filter(Boolean)
+    allPages = results.filter(Boolean)
       .sort((a, b) => String(b.id).localeCompare(String(a.id)));
-
     render(allPages);
   } catch (e) {
-    listEl.innerHTML = '<div class="empty">manifest.json 加载失败：' + String(e) +
-      '<br>请确认 manifest.json 在仓库根目录，和 index.html 同级。</div>';
+    listEl.innerHTML = '<div class="empty">manifest.json 加载失败：' + String(e) + '</div>';
   }
 }
-
-/* ---------- 搜索 ---------- */
 
 searchEl.addEventListener('input', () => {
   const q = searchEl.value.trim().toLowerCase();
   if (!q) { render(allPages); return; }
   render(allPages.filter(p =>
-    p.id.toLowerCase().includes(q) ||
-    p.title.toLowerCase().includes(q)
+    p.id.toLowerCase().includes(q) || p.title.toLowerCase().includes(q)
   ));
 });
 

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2048 · 合成小游戏</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2ea;color:#172f29;font:16px system-ui,sans-serif}main{width:min(100% - 32px,470px);margin:clamp(20px,7vh,70px) auto 28px}.tag{color:#49635a;font-size:12px;font-weight:750;letter-spacing:.18em}header,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:clamp(60px,17vw,92px);line-height:1;margin:6px 0 12px;letter-spacing:-.08em}.score{background:#dae5d9;border-radius:14px;padding:10px 15px;text-align:center;min-width:80px;font-size:13px}.score strong{display:block;font-size:25px}.actions{margin-bottom:16px}.actions p{margin:0;font-size:14px}button{background:#245849;color:white;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}button:focus-visible{outline:3px solid #99511d;outline-offset:3px}.stage{position:relative}#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));aspect-ratio:1;gap:clamp(6px,2vw,10px);padding:clamp(8px,2.5vw,13px);background:#25483d;border-radius:20px;touch-action:none;user-select:none}.tile{display:grid;place-items:center;border-radius:10px;background:#3a5b50;color:#192f28;font-size:clamp(18px,7vw,38px);font-weight:800;font-variant-numeric:tabular-nums}.tile[data-v="2"]{background:#e9ecda}.tile[data-v="4"]{background:#d4e2b1}.tile[data-v="8"]{background:#f6d38b}.tile[data-v="16"]{background:#f6bb75}.tile[data-v="32"]{background:#f29b71}.tile[data-v="64"]{background:#ed866e}.tile[data-v="128"]{background:#a8d4bb}.tile[data-v="256"]{background:#82c5b6}.tile[data-v="512"]{background:#7dbfc9}.tile[data-v="1024"],.tile.large{background:#f6d367;font-size:clamp(14px,5vw,28px)}#notice{position:absolute;inset:0;background:#172f29eF;color:white;border-radius:20px;display:grid;place-content:center;text-align:center;padding:20px}#notice[hidden],button[hidden]{display:none}#notice h2{margin:0 0 10px}#notice p{margin:0 0 16px}.hint{margin:16px 0 0;color:#49635a;text-align:center;font-size:14px}
+</style></head><body><main><div class="tag">数字合成 · 休闲小游戏</div><header><h1>2048</h1><div class="score">当前分数<strong id="score">0</strong></div></header><div class="actions"><p>合并相同数字，挑战 2048。</p><button id="restart">重开</button></div><div class="stage"><div id="board" role="group" aria-label="4×4 游戏棋盘" aria-describedby="hint"></div><section id="notice" hidden><h2 id="message" aria-live="polite"></h2><p id="detail"></p><button id="continue">继续游戏</button></section></div><p class="hint" id="hint">在棋盘上滑动，或按键盘方向键</p></main>
+<script id="rules">
+function move(board, direction) {
+  const next = Array(16).fill(0); let gained = 0;
+  for (let lane = 0; lane < 4; lane++) {
+    const indices = Array.from({length:4}, (_,i) => direction === 'left' ? lane*4+i : direction === 'right' ? lane*4+3-i : direction === 'up' ? i*4+lane : (3-i)*4+lane);
+    const values = indices.map(i=>board[i]).filter(Boolean);
+    /** @type {number[]} */
+    const result=[];
+    for(let i=0;i<values.length;i++) {
+      if(values[i]===values[i+1]) { const value=values[i]*2; result.push(value); gained+=value; i++; }
+      else result.push(values[i]);
+    }
+    indices.forEach((index,i)=>next[index]=result[i]||0);
+  }
+  return {board:next,gained,changed:next.some((v,i)=>v!==board[i])};
+}
+/** @param {number[]} board */
+function spawn(board, random=Math.random) {
+  const empty=board.flatMap((v,i)=>v===0?[i]:[]); if(!empty.length) return [...board];
+  const next=[...board]; next[empty[Math.floor(random()*empty.length)]]=random()<0.9?2:4; return next;
+}
+/** @param {number[]} board */
+function isOver(board) { return !board.includes(0) && !['left','up'].some(d=>move(board,d).changed); }
+function fresh(random=Math.random){return {board:spawn(spawn(Array(16).fill(0),random),random),score:0,won:false,status:'playing'};}
+function play(state,direction,random=Math.random){
+  if(state.status!=='playing') return state;
+  const result=move(state.board,direction);
+  if(!result.changed) return state;
+  const board=spawn(result.board,random);
+  const reached=!state.won&&board.includes(2048);
+  return {board,score:state.score+result.gained,won:state.won||reached,status:reached?'won':isOver(board)?'over':'playing'};
+}
+function resume(state){return state.status==='won'?{...state,status:isOver(state.board)?'over':'playing'}:state;}
+const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};
+function swipe(dx,dy){return Math.max(Math.abs(dx),Math.abs(dy))<24?null:Math.abs(dx)>=Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up';}
+</script><script id="game-ui">
+const boardEl=document.querySelector('#board'), scoreEl=document.querySelector('#score'), notice=document.querySelector('#notice'), message=document.querySelector('#message'), detail=document.querySelector('#detail'), keep=document.querySelector('#continue'), restart=document.querySelector('#restart');
+const tiles=Array.from({length:16},()=>{const tile=document.createElement('div');tile.className='tile';boardEl.append(tile);return tile;});
+let state=fresh();
+function render(){
+  state.board.forEach((v,i)=>{const tile=tiles[i];tile.textContent=v||'';tile.dataset.v=v;tile.classList.toggle('large',v>=2048);});
+  scoreEl.textContent=state.score;
+  const won=state.status==='won';
+  notice.hidden=state.status==='playing';keep.hidden=!won;
+  message.textContent=won?'达成 2048！':notice.hidden?'':'无路可走';
+  detail.textContent=won?'你可以继续合成更大的数字。':notice.hidden?'':'棋盘已满，点击「重开」再试一次。';
+}
+function turn(direction){const next=play(state,direction);if(next===state)return;state=next;render();if(state.status==='won')keep.focus();else if(state.status==='over')restart.focus();}
+restart.addEventListener('click',()=>{state=fresh();render();});
+keep.addEventListener('click',()=>{state=resume(state);render();restart.focus();});
+document.addEventListener('keydown',e=>{if(Object.hasOwn(keys,e.key)){e.preventDefault();turn(keys[e.key]);}});
+let gesture=null;
+boardEl.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY};boardEl.setPointerCapture(e.pointerId);});
+boardEl.addEventListener('pointerup',e=>{if(gesture?.id!==e.pointerId)return;const direction=swipe(e.clientX-gesture.x,e.clientY-gesture.y);gesture=null;if(direction)turn(direction);});
+boardEl.addEventListener('lostpointercapture',e=>{if(gesture?.id===e.pointerId)gesture=null;});
+render();
+</script></body></html>

@@ -3,1622 +3,385 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>小兔子亲子绘本</title>
+<meta name="theme-color" content="#f8f3ee">
+<title>小兔子的晚安绘本</title>
 <style>
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; min-height: 100%; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #fff8f2;
-    color: #3f3038;
-    overflow-x: hidden;
-  }
-  button, select, input { font: inherit; }
-  button { cursor: pointer; }
-
-  .app {
-    max-width: 820px;
-    margin: 0 auto;
-    padding: max(12px, env(safe-area-inset-top)) 14px calc(26px + env(safe-area-inset-bottom));
-  }
-
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 8px;
-  }
-  .brand {
-    display: flex; align-items: center; font-size: clamp(19px, 5vw, 25px);
-    font-weight: 800; letter-spacing: -.3px;
-  }
-  .brand-icon { font-size: 1.1em; margin-right: 8px; }
-  .icon-btn {
-    width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
-    box-shadow: 0 2px 10px #d8a9b533;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px; flex: 0 0 auto;
-  }
-
-  .controls {
-    display: flex; align-items: center;
-    overflow-x: auto; padding: 4px 0 10px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .controls::-webkit-scrollbar { display: none; }
-  .chip {
-    flex: 0 0 auto; white-space: nowrap;
-    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
-    border-radius: 999px; padding: 10px 13px;
-    font-size: 13.5px; font-weight: 600;
-    box-shadow: 0 2px 10px #d8a9b533;
-    min-height: 44px; margin-right: 8px;
-  }
-  .chip:active { transform: scale(.98); }
-  .controls .icon-btn { margin-right: 8px; }
-  .play-btn {
-    flex: 0 0 auto; white-space: nowrap;
-    border: 0; border-radius: 999px;
-    background: #f28fa1; color: #fff;
-    padding: 10px 18px; min-height: 44px;
-    font-size: 14.5px; font-weight: 800;
-    box-shadow: 0 4px 16px #e7849b66;
-    margin-right: 8px;
-  }
-  .play-btn.playing { background: #4f8ef7; box-shadow: 0 4px 16px #4f8ef766; }
-
-  .scene-card {
-    border-radius: 28px; padding: 14px;
-    box-shadow: 0 10px 30px #956b6b22;
-    transition: background .25s, color .25s;
-    touch-action: pan-y;
-    -webkit-user-select: none; user-select: none;
-  }
-  .scene-card.soft.day { background: linear-gradient(180deg, #fffaf6, #ffeae3); }
-  .scene-card.soft.night { background: linear-gradient(180deg, #2a2350, #3b2f5e); color: #fff; }
-  .scene-card.firm.day { background: linear-gradient(180deg, #f6fcff, #e3f6ee); }
-  .scene-card.firm.night { background: linear-gradient(180deg, #1d2a56, #243b56); color: #fff; }
-
-  .scene-head {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 8px;
-  }
-  .who {
-    font-size: 12.5px; font-weight: 700;
-    background: rgba(255,255,255,.8); color: #3f3038;
-    padding: 5px 10px; border-radius: 999px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    max-width: 70%;
-  }
-  .scene-card.night .who { background: rgba(255,255,255,.16); color: #fff; }
-  .page-badge { font-size: 12px; opacity: .7; }
-
-  .art {
-    border-radius: 20px; overflow: hidden; background: #fff;
-  }
-  .art svg { display: block; width: 100%; height: auto; }
-
-  .title {
-    margin: 14px 4px 6px;
-    font-size: clamp(22px, 5.6vw, 31px);
-    line-height: 1.25; font-weight: 800; letter-spacing: -.3px;
-  }
-  .lines {
-    margin: 0 4px;
-    font-size: clamp(16.5px, 4.3vw, 20.5px);
-    line-height: 1.75;
-    min-height: 4.8em;
-    white-space: pre-wrap;
-    opacity: .96;
-  }
-  .dots {
-    display: flex; justify-content: center; align-items: center;
-    margin-top: 14px;
-  }
-  .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: rgba(63,48,56,.18); cursor: pointer;
-    transition: width .2s, background .2s;
-    margin: 0 3px; flex: 0 0 auto;
-  }
-  .dot.on { width: 22px; border-radius: 999px; background: #f28fa1; }
-  .scene-card.night .dot { background: rgba(255,255,255,.24); }
-  .scene-card.night .dot.on { background: #ffd166; }
-
-  .nav {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-top: 12px;
-  }
-  .nav-btn {
-    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
-    border-radius: 999px; padding: 10px 16px; min-height: 44px;
-    font-size: 14.5px; font-weight: 700;
-    box-shadow: 0 2px 10px #d8a9b533;
-  }
-  .nav-btn:disabled { opacity: .35; cursor: default; }
-  .swipe-hint { font-size: 12px; color: #9a8b94; text-align: center; flex: 1; }
-  .footnote {
-    margin: 14px 0 0; text-align: center;
-    font-size: 12.5px; color: #9a8b94; line-height: 1.6;
-  }
-
-  .sheet {
-    position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50;
-    background: rgba(30,20,30,.35);
-    display: flex; align-items: flex-end; justify-content: center;
-    padding: 12px;
-  }
-  .sheet[hidden] { display: none; }
-  .sheet-card {
-    width: 100%; max-width: 560px; overflow: auto;
-    max-height: 86vh; max-height: 86dvh;
-    background: #fff9f5; border-radius: 24px; padding: 18px;
-    padding-bottom: calc(18px + env(safe-area-inset-bottom));
-    box-shadow: 0 -10px 40px rgba(0,0,0,.2);
-  }
-  .sheet-head {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 4px;
-  }
-  .sheet-head h3 { margin: 0; font-size: 18px; }
-  .close {
-    width: 38px; height: 38px; border-radius: 50%;
-    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
-    font-size: 16px;
-  }
-
-  .field { margin-top: 16px; }
-  .field-label {
-    display: block; font-size: 13px; font-weight: 700;
-    color: #7a6872; margin-bottom: 7px;
-  }
-  .seg { display: flex; }
-  .seg button {
-    flex: 1; border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
-    border-radius: 14px; padding: 11px 8px; font-size: 14px; font-weight: 700;
-    margin-right: 8px;
-  }
-  .seg button:last-child { margin-right: 0; }
-  .seg button.on { background: #f28fa1; border-color: #f28fa1; color: #fff; }
-
-  .topic-list { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 8px; gap: 8px; }
-  .topic-btn {
-    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
-    border-radius: 14px; padding: 12px 6px; font-size: 13.5px; font-weight: 700;
-  }
-  .topic-btn.on { background: #7ba7c9; border-color: #7ba7c9; color: #fff; }
-
-  .role-list { margin-top: 14px; }
-  .role-card {
-    display: flex; align-items: center; text-align: left;
-    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
-    border-radius: 18px; padding: 14px; width: 100%;
-    margin-bottom: 10px;
-  }
-  .role-card.on { border-color: #f28fa1; box-shadow: 0 0 0 2px #f28fa1 inset; }
-  .role-emoji { font-size: 28px; margin-right: 12px; }
-  .role-card b { display: block; font-size: 14.5px; margin-bottom: 2px; }
-  .role-card small { display: block; font-size: 12.5px; color: #8b7b84; line-height: 1.45; }
-
-  select, input[type="text"], input[type="password"] {
-    width: 100%; border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
-    border-radius: 12px; padding: 10px; outline: none;
-  }
-  input[type="range"] { width: 100%; accent-color: #f28fa1; }
-  .check-row label { display: flex; align-items: center; font-size: 14px; }
-  .check-row input { margin-right: 8px; }
-  .primary-btn {
-    width: 100%; border: 0; border-radius: 14px; padding: 12px;
-    background: #f28fa1; color: #fff; font-weight: 800; font-size: 14.5px;
-    margin-bottom: 8px;
-  }
-  .primary-btn:disabled { opacity: .6; }
-  .small-btn {
-    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
-    border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600;
-    margin: 4px 6px 0 0;
-  }
-  .muted { font-size: 12.5px; color: #9a8b94; line-height: 1.65; }
-
-  .toast {
-    position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
-    -webkit-transform: translateX(-50%) translateY(10px);
-    transform: translateX(-50%) translateY(10px);
-    background: rgba(50,35,45,.94); color: #fff;
-    padding: 10px 16px; border-radius: 999px;
-    font-size: 13.5px; z-index: 100; opacity: 0; pointer-events: none;
-    transition: .25s; max-width: 90vw; text-align: center;
-  }
-  .toast.show {
-    opacity: 1;
-    -webkit-transform: translateX(-50%) translateY(0);
-    transform: translateX(-50%) translateY(0);
-  }
-
-  @media (min-width: 700px) {
-    .sheet { align-items: center; }
-    .scene-card { padding: 18px; }
-  }
-  @media (max-width: 380px) {
-    .chip { font-size: 12px; padding: 9px 10px; }
-    .play-btn { padding: 9px 13px; font-size: 13.5px; }
-    .who { font-size: 11.5px; }
-  }
+:root {
+  color-scheme: light;
+  --ink:#302c35; --muted:#817987; --paper:#fffdf9;
+  --pink:#e87991; --pink-dark:#c95773; --lav:#8b7cce;
+  --line:#eee7e2; --shadow:0 18px 48px rgba(68,48,55,.11);
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  margin:0; min-height:100vh; color:var(--ink);
+  background:
+    radial-gradient(ellipse at 8% 8%, #fce9e9 0, transparent 33%),
+    radial-gradient(ellipse at 94% 25%, #e8efff 0, transparent 32%),
+    #f8f5f1;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+    "Microsoft YaHei",sans-serif;
+}
+button,select,input { font:inherit; }
+button { cursor:pointer; }
+button:focus-visible,select:focus-visible,input:focus-visible {
+  outline:3px solid #b7a9f4; outline-offset:2px;
+}
+.app {
+  width:min(100% - 28px,760px); margin:0 auto;
+  padding:max(14px,env(safe-area-inset-top)) 0 calc(26px + env(safe-area-inset-bottom));
+}
+header { display:flex; justify-content:space-between; align-items:center; margin:4px 2px 16px; }
+.brand { display:flex; align-items:center; gap:10px; font-weight:850; font-size:20px; letter-spacing:-.4px; }
+.brand-mark {
+  display:grid; place-items:center; width:42px; height:42px; border-radius:15px;
+  background:#fff; box-shadow:0 5px 18px #7b56621c; font-size:23px;
+}
+.icon-btn,.pill,.nav-btn {
+  border:1px solid var(--line); background:#fff; color:var(--ink);
+  box-shadow:0 4px 14px #45353d0d;
+}
+.icon-btn { width:44px; height:44px; border-radius:15px; font-size:19px; }
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.pill { min-height:42px; border-radius:999px; padding:9px 14px; font-size:13px; font-weight:700; }
+.play {
+  min-height:42px; border:0; border-radius:999px; padding:9px 18px;
+  color:white; background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+  box-shadow:0 7px 18px #d5668050; font-weight:800;
+}
+.play.is-playing { background:linear-gradient(135deg,#8878ce,#6657ad); }
+.card {
+  overflow:hidden; border:1px solid #ffffffb0; border-radius:28px;
+  background:var(--paper); box-shadow:var(--shadow);
+}
+.card.night { color:#f6f0ff; background:#242541; border-color:#ffffff16; }
+.scene {
+  position:relative; min-height:270px; overflow:hidden; display:grid; place-items:center;
+  background:linear-gradient(150deg,#f8dfe5,#f8ecda 58%,#dcebe9);
+}
+.night .scene { background:linear-gradient(150deg,#343459,#51456f 60%,#303f59); }
+.scene::before,.scene::after {
+  content:""; position:absolute; border-radius:50%; pointer-events:none;
+}
+.scene::before { width:240px; height:240px; background:#ffffff40; top:-125px; right:-25px; }
+.scene::after { width:210px; height:210px; background:#f1b5c333; bottom:-145px; left:-40px; }
+.scene-label {
+  position:absolute; z-index:2; top:16px; left:16px; padding:7px 11px;
+  border-radius:99px; background:#ffffffba; color:#594954; font-size:12px; font-weight:750;
+}
+.night .scene-label { background:#ffffff20; color:#fff; }
+.scene-art { position:relative; z-index:1; width:min(82%,410px); height:auto; filter:drop-shadow(0 12px 10px #47354b18); }
+.scene-caption { position:absolute; z-index:2; right:18px; bottom:15px; color:#594954a8; font-size:12px; }
+.night .scene-caption { color:#ffffff99; }
+.story { padding:22px clamp(18px,5vw,34px) 20px; }
+.story-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.eyebrow { color:var(--pink-dark); font-weight:800; font-size:12px; letter-spacing:1px; }
+.night .eyebrow { color:#f2b4c4; }
+.count { color:var(--muted); font-size:12px; white-space:nowrap; }
+.night .count { color:#c4bfd2; }
+h1 { margin:10px 0 8px; font-size:clamp(24px,6vw,34px); line-height:1.2; letter-spacing:-.6px; }
+.story-text { margin:0; font-size:clamp(16px,4vw,19px); line-height:1.9; white-space:pre-wrap; }
+.progress { display:flex; gap:5px; margin-top:19px; }
+.dot { height:5px; flex:1; border-radius:99px; background:#e9e2df; }
+.dot.on { background:var(--pink); }
+.night .dot { background:#ffffff25; }
+.night .dot.on { background:#f2b4c4; }
+.navigation { display:flex; gap:10px; align-items:center; margin-top:14px; }
+.nav-btn { min-height:44px; padding:10px 15px; border-radius:999px; font-weight:750; }
+.nav-btn:disabled { opacity:.42; cursor:default; }
+.hint { flex:1; text-align:center; color:var(--muted); font-size:12px; }
+.note { margin:14px 8px 0; color:var(--muted); text-align:center; font-size:12px; line-height:1.7; }
+.sheet {
+  position:fixed; inset:0; z-index:10; display:flex; justify-content:center; align-items:flex-end;
+  padding:12px; background:#211a2866;
+}
+.sheet[hidden] { display:none; }
+.sheet-card {
+  width:min(100%,560px); max-height:86dvh; overflow:auto; padding:20px;
+  border-radius:24px; background:#fffdfb; box-shadow:0 20px 60px #160d1c30;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom));
+}
+.sheet-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.sheet-head h2 { margin:0; font-size:19px; }
+.close { width:38px; height:38px; border:1px solid var(--line); border-radius:50%; background:#fff; }
+.field { margin:15px 0; }
+.field label { display:block; margin-bottom:7px; font-size:13px; font-weight:750; }
+select,input[type=url],input[type=range] {
+  width:100%; min-height:44px; border:1px solid var(--line); border-radius:12px;
+  padding:9px 11px; background:white; color:var(--ink);
+}
+input[type=range] { padding:0; accent-color:var(--pink); }
+.help { margin:6px 0 0; color:var(--muted); font-size:12px; line-height:1.65; }
+.choice-row { display:flex; gap:8px; }
+.choice-row button {
+  flex:1; min-height:42px; border:1px solid var(--line); border-radius:13px;
+  background:#fff; color:var(--ink); font-weight:700;
+}
+.choice-row button.selected { border-color:var(--pink); color:var(--pink-dark); background:#fff2f5; }
+.toast {
+  position:fixed; z-index:20; left:50%; bottom:calc(20px + env(safe-area-inset-bottom));
+  transform:translate(-50%,12px); opacity:0; pointer-events:none;
+  padding:11px 16px; border-radius:99px; background:#302b36ed; color:#fff;
+  font-size:13px; transition:.2s; max-width:90vw; text-align:center;
+}
+.toast.show { opacity:1; transform:translate(-50%,0); }
+@media (min-width:650px) {
+  .scene { min-height:350px; }
+  .sheet { align-items:center; }
+}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="topbar">
-    <div class="brand"><span class="brand-icon">🐰</span><span>小兔子亲子绘本</span></div>
-    <button id="btnSettings" class="icon-btn" aria-label="设置">⚙️</button>
+  <header>
+    <div class="brand"><span class="brand-mark">🐰</span><span>小兔子的绘本时间</span></div>
+    <button class="icon-btn" id="settingsBtn" aria-label="打开设置">⚙️</button>
   </header>
 
-  <div class="controls">
-    <button id="btnScene" class="chip">场景：1–5 岁 · 刷牙</button>
-    <button id="btnRole" class="chip">角色：轻柔版 · 妈妈糯米</button>
-    <button id="btnDay" class="icon-btn" aria-label="切换白天黑夜">☀️</button>
-    <button id="btnPlay" class="play-btn">▶ 播放</button>
+  <div class="toolbar">
+    <select class="pill" id="topic" aria-label="选择故事">
+      <option value="brush">🪥 刷牙小任务</option>
+      <option value="bedtime">🌙 月亮晚安</option>
+      <option value="bike">🚲 骑车练习</option>
+    </select>
+    <button class="pill" id="roleBtn">🐇 温柔陪伴</button>
+    <button class="pill" id="themeBtn" aria-label="切换昼夜">☀️ 白天</button>
+    <button class="play" id="playBtn">▶ 播放本页</button>
   </div>
 
-  <main class="stage">
-    <section id="sceneCard" class="scene-card soft day">
-      <div class="scene-head">
-        <span id="who" class="who">橙粉妈妈 · 糯米</span>
-        <span id="pageBadge" class="page-badge">1 / 8</span>
+  <main class="card" id="card">
+    <div class="scene">
+      <span class="scene-label" id="sceneLabel">今天的小任务</span>
+      <svg class="scene-art" viewBox="0 0 420 260" role="img" aria-label="兔子和月亮的绘本插画">
+        <ellipse cx="210" cy="226" rx="144" ry="17" fill="#423347" opacity=".10"/>
+        <circle cx="328" cy="61" r="32" fill="#fff3c7"/>
+        <circle cx="341" cy="49" r="29" fill="#f8e6d9"/>
+        <path d="M0 205 Q105 156 210 204 T420 195 V260 H0Z" fill="#aacb9d"/>
+        <path d="M0 223 Q120 189 224 222 T420 213 V260 H0Z" fill="#8eb58c"/>
+        <g transform="translate(165 79)">
+          <ellipse cx="-27" cy="35" rx="18" ry="55" transform="rotate(-12 -27 35)" fill="#fff8f0"/>
+          <ellipse cx="27" cy="35" rx="18" ry="55" transform="rotate(12 27 35)" fill="#fff8f0"/>
+          <ellipse cx="-27" cy="36" rx="8" ry="37" transform="rotate(-12 -27 36)" fill="#efb4c2"/>
+          <ellipse cx="27" cy="36" rx="8" ry="37" transform="rotate(12 27 36)" fill="#efb4c2"/>
+          <ellipse cx="0" cy="141" rx="61" ry="67" fill="#fff8f0"/>
+          <ellipse cx="0" cy="58" rx="57" ry="52" fill="#fff8f0"/>
+          <ellipse cx="-21" cy="58" rx="5" ry="7" fill="#463947"/>
+          <ellipse cx="21" cy="58" rx="5" ry="7" fill="#463947"/>
+          <ellipse cx="-34" cy="76" rx="10" ry="6" fill="#efb4c288"/>
+          <ellipse cx="34" cy="76" rx="10" ry="6" fill="#efb4c288"/>
+          <path d="M-7 77 Q0 84 7 77" fill="none" stroke="#76535e" stroke-width="3" stroke-linecap="round"/>
+          <path d="M-43 139 Q0 167 43 139" fill="#f2c1ce"/>
+          <circle cx="0" cy="123" r="8" fill="#fff"/>
+        </g>
+        <g fill="#fff8d8">
+          <circle cx="72" cy="77" r="4"/><circle cx="95" cy="119" r="3"/>
+          <circle cx="363" cy="132" r="4"/><path d="M277 106l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+        </g>
+      </svg>
+      <span class="scene-caption">慢慢来，我们一起</span>
+    </div>
+    <div class="story">
+      <div class="story-top">
+        <span class="eyebrow" id="eyebrow">绘本 · 亲子共读</span>
+        <span class="count" id="count">1 / 1</span>
       </div>
-      <div id="art" class="art"></div>
-      <h1 id="title" class="title"></h1>
-      <p id="lines" class="lines"></p>
-      <div id="dots" class="dots"></div>
-    </section>
-
-    <div class="nav">
-      <button id="prev" class="nav-btn">← 上一页</button>
-      <span class="swipe-hint">左右滑动翻页</span>
-      <button id="next" class="nav-btn">下一页 →</button>
+      <h1 id="title"></h1>
+      <p class="story-text" id="text"></p>
+      <div class="progress" id="progress" aria-label="阅读进度"></div>
     </div>
   </main>
 
-  <p class="footnote">点击播放自动翻页朗读；夸克/微信内置浏览器会自动使用在线普通话女声。</p>
+  <nav class="navigation" aria-label="翻页">
+    <button class="nav-btn" id="prevBtn">← 上一页</button>
+    <span class="hint">左右滑动也可以翻页</span>
+    <button class="nav-btn" id="nextBtn">下一页 →</button>
+  </nav>
+  <p class="note">点按播放开始朗读。微信里若没有系统语音，请在设置中填入当前页的 HTTPS MP3 地址。</p>
 </div>
 
-<!-- ===== 场景选择 ===== -->
-<div class="sheet" id="sceneSheet" hidden>
+<div class="sheet" id="settings" hidden>
   <div class="sheet-card">
     <div class="sheet-head">
-      <h3>选择场景</h3>
-      <button class="close" data-close>✕</button>
+      <h2>朗读与偏好设置</h2>
+      <button class="close" id="closeSettings" aria-label="关闭">✕</button>
     </div>
     <div class="field">
-      <div class="field-label">年龄</div>
-      <div class="seg" id="ageSeg"></div>
+      <label for="voiceSelect">系统音色（由当前设备提供）</label>
+      <select id="voiceSelect"><option value="">自动选择中文音色</option></select>
+      <p class="help">系统音色在不同手机和微信版本上可能不同；选择不会安装新音色。</p>
     </div>
     <div class="field">
-      <div class="field-label">主题</div>
-      <div class="topic-list" id="topicList"></div>
+      <label for="rate">语速：<span id="rateLabel">0.90</span></label>
+      <input id="rate" type="range" min="0.75" max="1.08" step="0.01" value="0.90">
+      <p class="help">稍慢的语速和自然停顿通常更适合绘本朗读。真实音色效果取决于设备或音频文件。</p>
+    </div>
+    <div class="field">
+      <label for="audioUrl">本页 MP3 音频地址（可选）</label>
+      <input id="audioUrl" type="url" inputmode="url" placeholder="https://你的站点/当前页.mp3">
+      <p class="help">填入可公开访问、直接返回音频的 HTTPS MP3 地址。请用自己有权使用的音频；微信播放音频仍需用户点按。</p>
+    </div>
+    <div class="choice-row">
+      <button id="testBtn">试听当前页</button>
+      <button id="stopBtn">停止朗读</button>
     </div>
   </div>
 </div>
-
-<!-- ===== 角色选择 ===== -->
-<div class="sheet" id="roleSheet" hidden>
-  <div class="sheet-card">
-    <div class="sheet-head">
-      <h3>选择角色版本</h3>
-      <button class="close" data-close>✕</button>
-    </div>
-    <div class="role-list">
-      <button class="role-card" data-role="soft">
-        <span class="role-emoji">🐰</span>
-        <span>
-          <b>轻柔版 · 妈妈糯米</b>
-          <small>橙粉色兔子妈妈，轻声鼓励粉色小兔糯米</small>
-        </span>
-      </button>
-      <button class="role-card" data-role="firm">
-        <span class="role-emoji">🐰</span>
-        <span>
-          <b>反例版 · 爸爸团团</b>
-          <small>天青蓝色兔子爸爸，急躁后真诚道歉并修复，浅绿色小兔团团</small>
-        </span>
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- ===== 设置 ===== -->
-<div class="sheet" id="settingsSheet" hidden>
-  <div class="sheet-card">
-    <div class="sheet-head">
-      <h3>设置</h3>
-      <button class="close" data-close>✕</button>
-    </div>
-
-    <div class="field">
-      <label class="field-label" for="voiceSelect">语音音色</label>
-      <select id="voiceSelect"></select>
-      <p class="muted" style="margin-top:6px">夸克/微信建议选「在线 · 有道女声」；Edge 可选系统 Natural 音色。</p>
-    </div>
-
-    <div class="field">
-      <label class="field-label" for="rateRange">语速 <span id="rateVal"></span></label>
-      <input id="rateRange" type="range" min="0.6" max="1.4" step="0.02">
-    </div>
-
-    <div class="field check-row">
-      <label><input id="autoPlay" type="checkbox"> 播放完自动翻到下一页</label>
-    </div>
-
-    <!-- ================= DeepSeek Key 分段区 ================= -->
-    <div class="field">
-      <label class="field-label" for="dsKeyA">DeepSeek Key 前段</label>
-      <input id="dsKeyA" type="text" placeholder="sk-... 前段">
-
-      <label class="field-label" for="dsMid" style="margin-top:10px">固定中段（默认 zxc）</label>
-      <input id="dsMid" type="text" value="zxc">
-
-      <label class="field-label" for="dsKeyB" style="margin-top:10px">DeepSeek Key 后段（可留空）</label>
-      <input id="dsKeyB" type="text" placeholder="后段，可留空">
-
-      <div class="check-row" style="margin-top:8px">
-        <label><input id="dsJoin" type="checkbox" checked> 拼接：前段 + 中段 + 后段</label>
-      </div>
-
-      <label class="field-label" for="apiUrl" style="margin-top:12px">API 地址</label>
-      <input id="apiUrl" type="text" placeholder="https://api.deepseek.com/chat/completions">
-      <p class="muted" style="margin-top:6px">Key 只保存在本机浏览器 localStorage，不上传。只填前段、后段留空时，会自动拼成「前段 + 中段」。</p>
-    </div>
-    <!-- ====================================================== -->
-
-    <div class="field">
-      <button id="btnAI" class="primary-btn">✨ AI 随机生成新故事（6–10 页）</button>
-      <button id="btnLocal" class="small-btn">本地随机换主题</button>
-      <button id="btnTestVoice" class="small-btn">🔊 测试语音</button>
-    </div>
-
-    <p class="muted">
-      在线语音需要网络；若无声，请切换音色或点右上角在系统浏览器打开。
-    </p>
-  </div>
-</div>
-
-<div id="toast" class="toast"></div>
-<audio id="ttsAudio" preload="auto" style="display:none"></audio>
+<audio id="audio" preload="none" playsinline></audio>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-(function() {
-  'use strict';
-
-  function $(s) { return document.querySelector(s); }
-  function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
-  function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
-  var AGE_GROUPS = {
-    '1-5': { label: '1–5 岁', topics: ['刷牙', '洗脸', '洗澡', '骑自行车'] },
-    '5-10': { label: '5–10 岁', topics: ['骑自行车', '语文', '数学', '三字经', '成语', '睡前小故事'] }
-  };
-
-  /* ---------- 本地故事数据 ---------- */
-  var TOPICS = {
-    '1-5': {
-      '刷牙': {
-        pages: [
-          { t: '拿好牙刷', text: '{K}拿起小牙刷，牙刷毛软软的。{P}笑着说：“今天我们一起刷牙，把小牙齿刷得干干净净。”' },
-          { t: '挤一点牙膏', text: '{K}在牙刷上挤了一点豌豆大的牙膏。{P}说：“牙膏不用多，一点点就够啦。”' },
-          { t: '刷外面', text: '{K}轻轻刷牙齿的外面，从上往下，从下往上。{P}在旁边轻轻数：“一、二、三、四……”' },
-          { t: '刷里面', text: '{K}把牙刷放进嘴里，轻轻刷牙齿的里面。{P}说：“里面的牙齿也要刷到，慢慢来，不着急。”' },
-          { t: '刷咬咬面', text: '{K}把牙刷放在咬咬面上，来回轻轻刷。{P}笑着说：“咬咬面也干净啦，真棒！”' },
-          { t: '吐泡泡', text: '{K}把牙膏泡泡吐进小水池，没有吞下去。{P}竖起大拇指：“泡泡吐干净，小牙齿亮晶晶。”' },
-          { t: '三步口诀', text: '{K}和{P}一起念：“一，牙膏挤一点；二，轻刷两分钟；三，泡泡吐干净。”' },
-          { t: '晚安小牙齿', text: '刷完牙，{K}对着镜子笑一笑，小牙齿白白的。{P}说：“早晚都刷牙，{K}真棒。晚安，小牙齿。”' }
-        ],
-        firm: [
-          { t: '爸爸催一催', text: '{K}刚拿起小牙刷，{P}就催：“快一点，别磨蹭！刷个牙要多久？”{K}缩了缩耳朵。' },
-          { t: '小手握紧了', text: '{P}又提高了声音：“快点刷，别玩！”{K}握紧小牙刷，不知道该先刷哪里，心里有点慌。' },
-          { t: '爸爸说对不起', text: '{P}看见{K}紧张的样子，放低声音说：“对不起，爸爸太急了。刷牙要慢慢来，我们一起，好不好？”' }
-        ]
-      },
-      '洗脸': {
-        pages: [
-          { t: '拿小毛巾', text: '{K}拿起小毛巾，毛巾软软的。{P}说：“今天我们一起洗脸，把小脸洗得干干净净。”' },
-          { t: '试水温', text: '{K}把毛巾放进温水里，{P}试了试水温：“水温刚刚好，不烫也不凉。”' },
-          { t: '拧毛巾', text: '{K}把毛巾轻轻拧一拧，水滴答滴答落下来。{P}说：“毛巾不要拧太干，湿湿的才舒服。”' },
-          { t: '擦额头', text: '{K}用毛巾轻轻擦额头，从中间往两边。{P}笑着说：“额头擦干净啦，真舒服。”' },
-          { t: '擦脸颊', text: '{K}又轻轻擦擦脸颊，像小云朵碰到脸。{P}说：“脸颊也干净啦，{K}真棒。”' },
-          { t: '擦下巴', text: '{K}把下巴也擦一擦，{P}说：“下巴最容易忘记，{K}记得真清楚。”' },
-          { t: '晾毛巾', text: '{K}把毛巾洗一洗，挂在小架子上。{P}说：“用完晾好，毛巾才不会臭臭的。”' },
-          { t: '三步口诀', text: '{K}和{P}一起念：“一，湿毛巾；二，轻擦脸；三，把毛巾晾好。”' }
-        ],
-        firm: [
-          { t: '爸爸催一催', text: '{K}刚拿起小毛巾，{P}就催：“快点洗脸，别磨蹭！”{K}缩了缩脖子。' },
-          { t: '水滴到衣服', text: '{P}又提高了声音：“怎么这么慢！”{K}握紧毛巾，水滴到了衣服上，心里更慌了。' },
-          { t: '爸爸说对不起', text: '{P}看见{K}紧张的样子，放低声音说：“对不起，爸爸太急了。我们慢慢洗，好不好？”' }
-        ]
-      },
-      '洗澡': {
-        pages: [
-          { t: '拿睡衣', text: '{K}拿起睡衣和浴巾。{P}说：“今天我们一起洗澡，洗完换上干净睡衣，香喷喷的。”' },
-          { t: '试水温', text: '{K}站在小浴盆旁，{P}先伸手试了试水温：“水温刚刚好，不烫，可以进来啦。”' },
-          { t: '洗小手', text: '{K}把小手放进水里，搓一搓，泡泡冒出来。{P}说：“小手洗得真干净。”' },
-          { t: '洗小脚', text: '{K}又把小脚放进水里，轻轻搓一搓。{P}笑着说：“小脚丫也洗干净啦。”' },
-          { t: '洗身体', text: '{K}用海绵轻轻擦擦小肚子和肩膀，泡泡越来越多。{P}说：“慢慢洗，不着急。”' },
-          { t: '冲泡泡', text: '{P}帮{K}打开花洒，轻轻冲掉泡泡。{K}说：“泡泡冲干净啦，真舒服。”' },
-          { t: '擦干穿衣', text: '{K}用浴巾把身体擦干，再换上干净睡衣。{P}说：“擦干再穿衣，不会着凉。”' },
-          { t: '三步口诀', text: '{K}和{P}一起念：“一，大人试水温；二，轻洗再冲净；三，擦干穿睡衣。”' }
-        ],
-        firm: [
-          { t: '爸爸催一催', text: '{K}刚拿起浴巾，{P}就催：“快点洗，水要凉了！”{K}缩了缩肩膀。' },
-          { t: '越催越紧张', text: '{P}又提高了声音：“怎么还没洗完？”{K}握紧小海绵，心里有点慌。' },
-          { t: '爸爸说对不起', text: '{P}看见{K}紧张的样子，放低声音说：“对不起，爸爸太急了。洗澡要慢慢来，我们一起，好不好？”' }
-        ]
-      },
-      '骑自行车': {
-        pages: [
-          { t: '戴好头盔', text: '{K}推来自行车。{P}说：“骑车第一件事，戴好头盔。”{K}把头盔戴稳，扣好带子。' },
-          { t: '检查小车', text: '{P}和{K}一起检查轮胎和刹车。{P}说：“轮胎有气、刹车灵，骑车才安全。”' },
-          { t: '坐稳车座', text: '{K}坐稳车座，双手扶好车把，眼睛看前方。{P}说：“不着急，慢慢踩。”' },
-          { t: '轻轻踩踏板', text: '{K}轻轻踩踏板，自行车慢慢向前。{P}在旁边跟着走：“保持平衡，真棒！”' },
-          { t: '看前方', text: '{K}眼睛看前方，不左看右看。{P}说：“看前面，车把就稳啦。”' },
-          { t: '慢慢刹车', text: '{K}想停下来，先轻轻捏刹车。自行车稳稳停住。{P}说：“刹车慢慢捏，安全第一。”' },
-          { t: '骑车口诀', text: '{K}和{P}一起念：“一，戴头盔；二，看前方；三，慢刹车。”' },
-          { t: '停好小车', text: '{K}把自行车停好，摘下头盔。{P}说：“今天骑得真稳，明天我们再练。”' }
-        ],
-        firm: [
-          { t: '爸爸催一催', text: '{K}刚戴上头盔，{P}就催：“骑快点，别慢吞吞！”{K}握紧车把，心里有点紧张。' },
-          { t: '车把晃了一下', text: '{P}又喊：“再快一点！”{K}的车把晃了一下，赶紧停下来，眼圈有点红。' },
-          { t: '爸爸说对不起', text: '{P}跑过来，放低声音说：“对不起，爸爸太急了。安全比快更重要，我们慢慢来。”' }
-        ]
-      }
+(function () {
+  "use strict";
+  var stories = {
+    brush: {
+      label: "今天的小任务",
+      pages: [
+        ["拿好牙刷", "小兔子拿起软软的小牙刷。妈妈说：“我们一起把小牙齿刷干净，慢慢来。”"],
+        ["挤一点牙膏", "小兔子挤出一点点牙膏。妈妈提醒：“一点点就够啦，不用挤很多。”"],
+        ["刷刷外面", "小兔子轻轻刷牙齿外面，从上到下，再从下到上。妈妈在旁边慢慢数数。"],
+        ["里面也刷到", "小兔子把牙刷转一转，仔细刷到里面。妈妈说：“不着急，每一颗都照顾到。”"],
+        ["咬咬面亮晶晶", "小兔子轻轻刷刷咬咬面，嘴里有好多小泡泡。镜子里的小兔子笑了。"],
+        ["泡泡吐干净", "小兔子把泡泡吐进水池，再漱漱口。妈妈说：“早晚刷牙，小牙齿会谢谢你。”"]
+      ]
     },
-
-    '5-10': {
-      '骑自行车': {
-        pages: [
-          { t: '骑车前检查', text: '{K}推来自行车，{P}说：“骑车前先检查：头盔、轮胎、刹车、车铃，一样都不能少。”' },
-          { t: '戴稳头盔', text: '{K}戴好头盔，扣紧带子，{P}检查了一下：“头盔不晃，带子不勒，刚刚好。”' },
-          { t: '先滑行再上车', text: '{K}左脚踩踏板，右脚蹬地，慢慢滑行，再坐上座位。{P}说：“先滑行，再坐稳。”' },
-          { t: '看远处保持平衡', text: '{K}眼睛看前方，双手轻握车把，身体放松。{P}说：“看远处，车就稳。”' },
-          { t: '转弯先减速', text: '{K}想转弯，先减速，再轻轻转车把。{P}说：“转弯要慢，不能猛打把。”' },
-          { t: '提前刹车', text: '{K}先捏后刹车，再捏前刹车，自行车慢慢停下。{P}说：“刹车要提前，不要急刹。”' },
-          { t: '骑车口诀', text: '{K}和{P}一起念：“一，戴头盔；二，看前方；三，慢转弯；四，提前刹。”' },
-          { t: '安全第一', text: '{P}说：“骑车不追逐、不并排、不戴耳机。”{K}点点头：“安全第一，我记住啦。”' }
-        ],
-        firm: [
-          { t: '爸爸催一催', text: '{K}刚戴好头盔，{P}就催：“骑快点，别磨蹭！”{K}赶紧上车，心里有点紧张。' },
-          { t: '差点摔倒', text: '{P}又喊：“再快一点！怎么这么慢！”{K}转弯时车把一晃，差点摔倒。' },
-          { t: '爸爸说对不起', text: '{P}跑过来，放低声音说：“对不起，爸爸太急了。骑车安全最重要，我们从头慢慢来。”' }
-        ]
-      },
-      '语文': {
-        pages: [
-          { t: '读课文', text: '{P}翻开语文书，对{K}说：“今天我们一起读课文。先读一遍，不认识的字圈出来。”' },
-          { t: '认生字', text: '{K}把生字圈出来，{P}教{K}读：“这个字读……我们一起读三遍。”' },
-          { t: '读通顺', text: '{K}把课文一句一句读通顺。{P}说：“不添字、不漏字、不回读，慢慢读就好。”' },
-          { t: '想意思', text: '{P}问：“这句话讲了什么？”{K}想了想，用自己的话说了一遍。' },
-          { t: '造句子', text: '{P}说：“用这个词语造个句子吧。”{K}想了一会儿，说出了一个完整的句子。' },
-          { t: '写生字', text: '{K}在田字格里写生字，一笔一画。{P}说：“字要写端正，横平竖直。”' },
-          { t: '复习一遍', text: '{K}把今天学的生字和词语读了一遍。{P}说：“读一读，记一记，就记住啦。”' },
-          { t: '语文小口诀', text: '{K}和{P}一起念：“读课文，圈生字；读通顺，想意思；造句子，写端正。”' }
-        ],
-        firm: [
-          { t: '爸爸催一催', text: '{K}刚翻开语文书，{P}就催：“快读，别慢吞吞！”{K}心里一紧，读得磕磕巴巴。' },
-          { t: '越催越小声', text: '{P}又催：“怎么又读错了？”{K}低下头，声音越来越小。' },
-          { t: '爸爸说对不起', text: '{P}放低声音说：“对不起，爸爸太急了。读书要慢慢来，我们一句一句读。”' }
-        ]
-      },
-      '数学': {
-        pages: [
-          { t: '读题两遍', text: '{P}拿出一道数学题，对{K}说：“我们先读题，读两遍，看看知道了什么。”' },
-          { t: '圈出条件', text: '{K}把题目里的数字圈出来。{P}说：“先找已知条件，再想要求什么。”' },
-          { t: '画一画', text: '{K}在纸上画小圆圈，把题目画出来。{P}说：“画图能帮我们看清楚。”' },
-          { t: '列出算式', text: '{K}列出算式，{P}问：“为什么用加法？”{K}说：“因为要把两部分合起来。”' },
-          { t: '认真计算', text: '{K}认真计算，算完再检查一遍。{P}说：“算完检查，是好习惯。”' },
-          { t: '写完整答案', text: '{K}把答案写完整，还写了“答：……”。{P}说：“单位别忘记。”' },
-          { t: '说思路', text: '{K}把解题过程说给{P}听。{P}说：“能讲清楚，才是真会了。”' },
-          { t: '数学小口诀', text: '{K}和{P}一起念：“读题两遍，圈条件；画图列式，再检查；写全答案，说思路。”' }
-        ],
-        firm: [
-          { t: '爸爸催一催', text: '{K}刚拿出练习本，{P}就催：“快算，这么简单的题！”{K}心里一慌，数字都看错了。' },
-          { t: '越急越算不出', text: '{P}又催：“怎么又错了？”{K}咬着笔头，越急越算不出来。' },
-          { t: '爸爸说对不起', text: '{P}放低声音说：“对不起，爸爸太急了。数学要一步一步来，我们先读题。”' }
-        ]
-      },
-      '三字经': {
-        pages: [
-          { t: '打开三字经', text: '{P}打开《三字经》，对{K}说：“今天我们一起读三字经，一句一句读，读懂它的意思。”' },
-          { t: '人之初', text: '{P}读：“人之初，性本善。”{K}跟着读。{P}解释：“人刚出生的时候，本性都是善良的。”' },
-          { t: '性相近', text: '{P}读：“性相近，习相远。”{K}跟着读。{P}解释：“大家天性差不多，但习惯会让人变得不一样。”' },
-          { t: '苟不教', text: '{P}读：“苟不教，性乃迁。”{K}跟着读。{P}解释：“如果不学习，好习惯就难养成。”' },
-          { t: '教之道', text: '{P}读：“教之道，贵以专。”{K}跟着读。{P}解释：“学习最重要的是专心。”' },
-          { t: '昔孟母', text: '{P}读：“昔孟母，择邻处。”{K}跟着读。{P}讲：“孟子的妈妈为了让他有好环境，搬了三次家。”' },
-          { t: '背一背', text: '{K}试着背：“人之初，性本善。性相近，习相远。”{P}说：“背得真清楚。”' },
-          { t: '三字经口诀', text: '{K}和{P}一起念：“读三字经，先读准，再懂意思，最后背一背。”' }
-        ],
-        firm: [
-          { t: '爸爸催一催', text: '{K}刚打开《三字经》，{P}就催：“快背，别慢吞吞！”{K}一下子紧张起来。' },
-          { t: '第一句也忘了', text: '{P}又催：“怎么还不会？”{K}低下头，把第一句也忘了。' },
-          { t: '爸爸说对不起', text: '{P}放低声音说：“对不起，爸爸太急了。我们一句一句读，先懂意思，再背。”' }
-        ]
-      },
-      '成语': {
-        pages: [
-          { t: '选一个成语', text: '{P}拿出一张成语卡片，对{K}说：“今天我们一起学一个成语，先听故事。”' },
-          { t: '听故事', text: '{P}讲起故事：“古时候，有个人在田边捡到一只兔子……”{K}认真听着。' },
-          { t: '想问题', text: '{P}问：“他为什么再也没有捡到兔子？”{K}说：“因为兔子不会再自己撞上来。”' },
-          { t: '懂意思', text: '{P}说：“这个成语叫守株待兔，意思是不能只靠运气，要自己努力。”' },
-          { t: '用一用', text: '{P}说：“你能用守株待兔说一句话吗？”{K}想了想，说：“不努力只等运气，就是守株待兔。”' },
-          { t: '再学一个', text: '{P}又拿出“亡羊补牢”的卡片：“羊丢了才修羊圈，还不算晚，意思是知错就改。”' },
-          { t: '记一记', text: '{K}把两个成语读了三遍。{P}说：“知道意思，还要会用。”' },
-          { t: '成语小口诀', text: '{K}和{P}一起念：“听故事，想问题；懂意思，会造句；成语记得牢。”' }
-        ],
-        firm: [
-          { t: '爸爸催一催', text: '{K}刚拿起成语卡片，{P}就催：“快背，别磨蹭！”{K}心里一紧，连故事都没听进去。' },
-          { t: '说不出意思', text: '{P}又催：“怎么连意思都说不出来？”{K}低下头，不敢说话。' },
-          { t: '爸爸说对不起', text: '{P}放低声音说：“对不起，爸爸太急了。先听故事，再懂意思，才记得住。”' }
-        ]
-      },
-      '睡前小故事': {
-        pages: [
-          { t: '睡不着', text: '天黑了，小兔子{K}躺在床上，翻来覆去睡不着。{P}轻轻走进来：“怎么啦，睡不着吗？”' },
-          { t: '数星星', text: '{P}拉开窗帘，窗外星星一闪一闪。{K}数着：“一颗、两颗、三颗……”数着数着，眼睛有点酸了。' },
-          { t: '月亮船', text: '{P}说：“月亮像一只小船，在云里慢慢飘。小船载着甜甜的梦，飘到{K}的窗边。”' },
-          { t: '小星星的歌', text: '{P}轻轻哼起歌：“小星星，亮晶晶，陪我的宝贝到天明。”{K}听着听着，打了个小哈欠。' },
-          { t: '大家都睡了', text: '{P}给{K}盖好被子：“小松鼠盖着树叶被，小鸟把脑袋藏进翅膀里，大家都睡了。”' },
-          { t: '明天见', text: '{P}在{K}额头亲了一下：“今天{K}很勇敢，明天太阳出来，我们再去草地上玩。”' },
-          { t: '闭上眼睛', text: '{K}慢慢闭上眼睛，呼吸变得轻轻的。{P}把灯调暗，只留下一盏小夜灯。' },
-          { t: '晚安', text: '{P}轻声说：“晚安，{K}。做个好梦。”{K}嘴角带着笑，慢慢睡着了。' }
-        ],
-        firm: [
-          { t: '爸爸催一催', text: '天黑了，{K}还不想睡，{P}皱起眉头：“快闭眼，别磨蹭！”{K}缩进被子里。' },
-          { t: '心里有点怕', text: '{P}又提高了声音：“怎么还不睡！”{K}眼睛睁得大大的，心里有点害怕。' },
-          { t: '爸爸说对不起', text: '{P}坐在床边，放低声音说：“对不起，爸爸太急了。睡不着没关系，我陪你一会儿。”' }
-        ]
-      }
+    bedtime: {
+      label: "月亮晚安",
+      pages: [
+        ["窗外亮起月亮", "夜色慢慢落下来，月亮挂在窗边。小兔子抱着软软的玩偶，准备说晚安。"],
+        ["收好玩具", "小兔子把积木放回盒子，把绘本摆在床边。房间整理好，心里也安静下来。"],
+        ["听一个小故事", "妈妈翻开绘本，轻轻读起森林里的故事。小兔子靠在枕头上，认真听着。"],
+        ["月亮像小船", "云朵飘过月亮，像一艘安静的小船。小兔子想象着星星在夜空里闪闪发亮。"],
+        ["盖好被子", "妈妈帮小兔子盖好被子，留一盏柔和的小夜灯。小兔子闭上眼睛，轻轻说晚安。"],
+        ["明天再见", "窗外的树叶轻轻摇动。小兔子渐渐睡着，梦见明天又能去草地上玩耍。"]
+      ]
+    },
+    bike: {
+      label: "安全骑车练习",
+      pages: [
+        ["先戴好头盔", "小兔子准备练习骑车。爸爸说：“先戴好头盔，再检查扣带有没有系稳。”"],
+        ["检查小车", "他们一起看看轮胎和刹车。爸爸提醒：“先检查好，再开始练习。”"],
+        ["找安全空地", "小兔子和爸爸来到空旷、平坦的练习场。周围没有车辆，练习更安心。"],
+        ["慢慢向前", "小兔子双手扶稳车把，眼睛看着前方，轻轻踩动踏板。爸爸在旁边陪着。"],
+        ["停下来休息", "想要停下时，小兔子慢慢捏住刹车。车稳稳停好，他们休息一会儿再继续。"],
+        ["今天练得真棒", "小兔子把车停在安全的地方，摘下头盔。爸爸说：“按自己的节奏练习，安全最重要。”"]
+      ]
     }
   };
+  var state = { topic:"brush", page:0, role:0, night:false, rate:0.90, voice:"", audioUrl:"", playing:false };
+  var synth = window.speechSynthesis || null;
+  var audio = document.getElementById("audio");
+  var touchX = null;
 
-  function fill(t, P, K) {
-    return String(t).replace(/\{P\}/g, P).replace(/\{K\}/g, K);
+  function $(id) { return document.getElementById(id); }
+  function toast(message) {
+    var el=$("toast"); el.textContent=message; el.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer=setTimeout(function(){el.classList.remove("show");},2600);
   }
-
-  function buildStory(ageGroup, topic, isFirm) {
-    var group = TOPICS[ageGroup] && TOPICS[ageGroup][topic];
-    if (!group) return [{ title: '故事', text: '今天我们一起读绘本。' }];
-    var K = isFirm ? '团团' : '糯米';
-    var P = isFirm ? '爸爸' : '妈妈';
-    var pages = [];
-    if (isFirm) {
-      for (var i = 0; i < group.firm.length; i++) {
-        pages.push({ title: group.firm[i].t, text: fill(group.firm[i].text, P, K) });
-      }
-      var idxs = [1, 2, 3, 5, 6];
-      for (var j = 0; j < idxs.length; j++) {
-        var p = group.pages[idxs[j]];
-        if (p) pages.push({ title: p.t, text: fill(p.text, P, K) });
-      }
-    } else {
-      for (var k = 0; k < group.pages.length; k++) {
-        pages.push({ title: group.pages[k].t, text: fill(group.pages[k].text, P, K) });
-      }
-    }
-    return pages;
+  function stop() {
+    state.playing=false;
+    if (synth) synth.cancel();
+    audio.pause(); audio.currentTime=0;
+    $("playBtn").textContent="▶ 播放本页";
+    $("playBtn").classList.remove("is-playing");
   }
-
-  /* ---------- 状态 ---------- */
-  var state = {
-    ageGroup: '1-5',
-    topic: '刷牙',
-    role: 'soft',
-    night: false,
-    page: 0,
-    story: [],
-    rate: 0.92,
-    voice: 'auto',
-    autoPlay: true,
-    /* 【Key 分段保存】 */
-    dsKeyA: 'sk-d458d977ba',        // 【Key 前段】用户填
-    dsKeyB: 'zxc',        // 【Key 后段】用户填（可留空）
-    dsMid: '1f40b18927',      // 【固定中段】默认 zxc
-    dsJoin: true,      // 是否拼接：前段 + 中段 + 后段
-    apiUrl: 'https://api.deepseek.com/chat/completions'
-  };
-
-  var playing = false;
-  var testing = false;
-  var token = 0;
-  var toastTimer = null;
-
-  /* ---------- 插画 ---------- */
-  function eyeBig(cx) {
-    return '<ellipse cx="' + cx + '" cy="-2" rx="7.5" ry="9" fill="#33262e"/>' +
-      '<circle cx="' + (cx - 2.5) + '" cy="-5.5" r="2.8" fill="#fff"/>' +
-      '<circle cx="' + (cx + 2.5) + '" cy="1.5" r="1.3" fill="#fff" opacity=".75"/>';
-  }
-
-  function bunny(x, y, s, fur, inner, expr, helmet, acc) {
-    var eyeColor = '#33262e';
-    var brow = '';
-    var mouth = '';
-    var eyes = '';
-    if (expr === 'happy') {
-      eyes = '<path d="M-30 -2 Q-22 -14 -14 -2" fill="none" stroke="' + eyeColor + '" stroke-width="4.2" stroke-linecap="round"/>' +
-        '<path d="M14 -2 Q22 -14 30 -2" fill="none" stroke="' + eyeColor + '" stroke-width="4.2" stroke-linecap="round"/>';
-      mouth = '<path d="M-9 18 Q0 28 9 18" fill="none" stroke="#5a3b44" stroke-width="3.4" stroke-linecap="round"/>';
-    } else if (expr === 'calm') {
-      eyes = eyeBig(-22) + eyeBig(22);
-      mouth = '<path d="M-8 19 Q0 24 8 19" fill="none" stroke="#5a3b44" stroke-width="3.2" stroke-linecap="round"/>';
-    } else if (expr === 'worried') {
-      eyes = eyeBig(-22) + eyeBig(22);
-      brow = '<path d="M-36 -14 L-14 -22" stroke="#5a3b44" stroke-width="3.2" stroke-linecap="round"/>' +
-        '<path d="M36 -14 L14 -22" stroke="#5a3b44" stroke-width="3.2" stroke-linecap="round"/>';
-      mouth = '<path d="M-9 25 Q0 17 9 25" fill="none" stroke="#5a3b44" stroke-width="3.2" stroke-linecap="round"/>';
-    } else if (expr === 'stern') {
-      eyes = eyeBig(-22) + eyeBig(22);
-      brow = '<path d="M-36 -24 L-14 -15" stroke="#5a3b44" stroke-width="3.6" stroke-linecap="round"/>' +
-        '<path d="M36 -24 L14 -15" stroke="#5a3b44" stroke-width="3.6" stroke-linecap="round"/>';
-      mouth = '<path d="M-9 21 L9 21" stroke="#5a3b44" stroke-width="3.4" stroke-linecap="round"/>';
-    } else {
-      eyes = eyeBig(-22) + eyeBig(22);
-      brow = '<path d="M-36 -14 L-14 -22" stroke="#5a3b44" stroke-width="3.2" stroke-linecap="round"/>' +
-        '<path d="M36 -14 L14 -22" stroke="#5a3b44" stroke-width="3.2" stroke-linecap="round"/>';
-      mouth = '<path d="M-8 22 Q0 18 8 22" fill="none" stroke="#5a3b44" stroke-width="3.2" stroke-linecap="round"/>';
-    }
-    var sweat = expr === 'worried' ? '<path d="M54 -18 q7 11 0 18 q-7 -7 0 -18" fill="#8fd3ff" opacity=".9"/>' : '';
-    var accSvg = '';
-    if (acc === 'bow') {
-      accSvg = '<g transform="translate(-50 -92) rotate(-18)">' +
-        '<path d="M0 0 L-15 -11 L-15 11 Z" fill="#ff7a9c"/>' +
-        '<path d="M0 0 L15 -11 L15 11 Z" fill="#ff7a9c"/>' +
-        '<circle r="5.5" fill="#ff567f"/>' +
-        '</g>';
-    } else if (acc === 'tie') {
-      accSvg = '<g transform="translate(0 58)">' +
-        '<path d="M0 0 L-14 -8 L-14 8 Z" fill="#5b8def"/>' +
-        '<path d="M0 0 L14 -8 L14 8 Z" fill="#5b8def"/>' +
-        '<circle r="5" fill="#3d6fd0"/>' +
-        '</g>';
-    }
-    var helmetSvg = helmet ? '<path d="M-58 -44 Q0 -110 58 -44 Q0 -62 -58 -44 Z" fill="#ff8a65"/>' +
-      '<path d="M-58 -44 Q0 -62 58 -44" fill="none" stroke="#e06b4a" stroke-width="4"/>' +
-      '<path d="M-34 -46 Q-30 -24 -14 -10" fill="none" stroke="#e06b4a" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M34 -46 Q30 -24 14 -10" fill="none" stroke="#e06b4a" stroke-width="3" stroke-linecap="round"/>' : '';
-
-    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
-      '<ellipse cx="0" cy="178" rx="86" ry="16" fill="#000" opacity=".12"/>' +
-      '<g filter="url(#fluff)">' +
-      '<ellipse cx="-34" cy="160" rx="26" ry="15" fill="' + fur + '"/>' +
-      '<ellipse cx="34" cy="160" rx="26" ry="15" fill="' + fur + '"/>' +
-      '<ellipse cx="0" cy="100" rx="68" ry="76" fill="' + fur + '"/>' +
-      '<ellipse cx="-66" cy="94" rx="18" ry="32" transform="rotate(22 -66 94)" fill="' + fur + '"/>' +
-      '<ellipse cx="66" cy="94" rx="18" ry="32" transform="rotate(-22 66 94)" fill="' + fur + '"/>' +
-      '<ellipse cx="-28" cy="-76" rx="16" ry="58" transform="rotate(-9 -28 -76)" fill="' + fur + '"/>' +
-      '<ellipse cx="28" cy="-76" rx="16" ry="58" transform="rotate(9 28 -76)" fill="' + fur + '"/>' +
-      '<ellipse cx="0" cy="0" rx="60" ry="54" fill="' + fur + '"/>' +
-      '</g>' +
-      '<ellipse cx="-28" cy="-80" rx="7" ry="40" transform="rotate(-9 -28 -80)" fill="' + inner + '"/>' +
-      '<ellipse cx="28" cy="-80" rx="7" ry="40" transform="rotate(9 28 -80)" fill="' + inner + '"/>' +
-      '<ellipse cx="0" cy="108" rx="40" ry="48" fill="#fff" opacity=".28"/>' +
-      '<ellipse cx="-34" cy="164" rx="16" ry="8" fill="' + inner + '" opacity=".7"/>' +
-      '<ellipse cx="34" cy="164" rx="16" ry="8" fill="' + inner + '" opacity=".7"/>' +
-      '<ellipse cx="-42" cy="14" rx="14" ry="9" fill="url(#blush)"/>' +
-      '<ellipse cx="42" cy="14" rx="14" ry="9" fill="url(#blush)"/>' +
-      eyes + brow +
-      '<ellipse cx="0" cy="9" rx="5" ry="3.6" fill="#e7859b"/>' +
-      mouth + sweat + accSvg + helmetSvg +
-      '<ellipse cx="-16" cy="-24" rx="14" ry="9" fill="#fff" opacity=".18"/>' +
-      '</g>';
-  }
-
-  function buildDaySky() {
-    return '<circle cx="590" cy="82" r="46" fill="#ffd166" opacity=".22"/>' +
-      '<circle cx="590" cy="82" r="32" fill="#ffd166"/>' +
-      '<circle cx="590" cy="82" r="44" fill="none" stroke="#ffd166" stroke-width="3" opacity=".35"/>' +
-      '<g fill="#fff" opacity=".92">' +
-      '<ellipse cx="130" cy="92" rx="50" ry="22"/>' +
-      '<ellipse cx="172" cy="80" rx="34" ry="18"/>' +
-      '<ellipse cx="90" cy="84" rx="28" ry="16"/>' +
-      '</g>' +
-      '<g fill="#fff" opacity=".75">' +
-      '<ellipse cx="440" cy="62" rx="38" ry="16"/>' +
-      '<ellipse cx="478" cy="52" rx="26" ry="14"/>' +
-      '</g>';
-  }
-
-  function buildNightSky() {
-    var pts = [[70, 70, 3], [140, 42, 2], [210, 88, 2.6], [300, 54, 2], [380, 96, 2.8], [460, 40, 2], [540, 88, 3], [660, 120, 2.4], [690, 60, 2], [40, 130, 2]];
-    var stars = '';
-    for (var i = 0; i < pts.length; i++) {
-      stars += '<circle cx="' + pts[i][0] + '" cy="' + pts[i][1] + '" r="' + pts[i][2] + '" fill="#fff" opacity=".85"/>';
-    }
-    return '<path d="M604 44 A34 34 0 1 0 604 110 A26 26 0 1 1 604 44 Z" fill="#fff3bf"/>' +
-      '<circle cx="590" cy="76" r="52" fill="#fff3bf" opacity=".12"/>' + stars;
-  }
-
-  function buildTrees(a, b, c, trunk, night) {
-    var op = night ? '.85' : '1';
-    return '<g opacity="' + op + '" transform="translate(78 318)">' +
-      '<rect x="-7" y="-34" width="14" height="62" rx="7" fill="' + trunk + '"/>' +
-      '<circle cx="0" cy="-64" r="46" fill="' + a + '"/>' +
-      '<circle cx="-32" cy="-46" r="30" fill="' + b + '"/>' +
-      '<circle cx="34" cy="-48" r="32" fill="' + c + '"/>' +
-      '</g>' +
-      '<g opacity="' + op + '" transform="translate(650 322)">' +
-      '<rect x="-6" y="-28" width="12" height="52" rx="6" fill="' + trunk + '"/>' +
-      '<circle cx="0" cy="-54" r="38" fill="' + a + '"/>' +
-      '<circle cx="-26" cy="-38" r="24" fill="' + b + '"/>' +
-      '<circle cx="28" cy="-40" r="26" fill="' + c + '"/>' +
-      '</g>';
-  }
-
-  function buildGrass(night) {
-    var c = night ? '#3b5a5f' : '#7fb56a';
-    var f = night ? '#fff3bf' : '#fff';
-    var xs = [50, 90, 130, 170, 560, 610, 660, 700];
-    var s = '';
-    for (var i = 0; i < xs.length; i++) {
-      s += '<path d="M' + xs[i] + ' 404 q6 -16 12 0" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round" opacity=".7"/>';
-    }
-    s += '<circle cx="110" cy="396" r="4" fill="' + f + '" opacity=".85"/>' +
-      '<circle cx="580" cy="398" r="4" fill="' + f + '" opacity=".85"/>' +
-      '<circle cx="640" cy="412" r="3" fill="' + f + '" opacity=".8"/>';
-    return s;
-  }
-
-  function buildProp(topic, page, night) {
-    if (topic === '刷牙') {
-      return '<g transform="translate(340 300)">' +
-        '<rect x="-10" y="0" width="20" height="70" rx="10" fill="#7cc6e8"/>' +
-        '<rect x="-14" y="-20" width="28" height="24" rx="8" fill="#fff" stroke="#bfe2f2" stroke-width="3"/>' +
-        '<path d="M-8 -16 v10 M0 -16 v10 M8 -16 v10" stroke="#9dd3ec" stroke-width="3" stroke-linecap="round"/>' +
-        (page >= 2 ? '<g fill="#fff" opacity=".9"><circle cx="-40" cy="-30" r="9"/><circle cx="-58" cy="-52" r="6"/><circle cx="40" cy="-28" r="8"/></g>' : '') +
-        '</g>';
-    }
-    if (topic === '洗脸') {
-      return '<g transform="translate(330 320)">' +
-        '<rect x="0" y="0" width="90" height="52" rx="14" fill="#ffe7a8" stroke="#f2c86b" stroke-width="4"/>' +
-        '<path d="M14 16 h62 M14 30 h62" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>' +
-        '</g>' +
-        '<g fill="#8fd3ff" opacity=".85">' +
-        '<path d="M440 280 q9 15 0 24 q-9 -9 0 -24"/>' +
-        '</g>';
-    }
-    if (topic === '洗澡') {
-      return '<g transform="translate(310 330)">' +
-        '<ellipse cx="60" cy="40" rx="80" ry="20" fill="#bfe9ff" opacity=".7"/>' +
-        '<circle cx="44" cy="14" r="22" fill="#ffd84d"/>' +
-        '<circle cx="28" cy="4" r="14" fill="#ffd84d"/>' +
-        '<path d="M60 12 L84 18 L60 24 Z" fill="#ff9d3c"/>' +
-        '<circle cx="38" cy="12" r="3" fill="#3a2b33"/>' +
-        '</g>' +
-        '<g fill="#fff" opacity=".9"><circle cx="430" cy="300" r="11"/><circle cx="458" cy="318" r="7"/><circle cx="412" cy="330" r="6"/></g>';
-    }
-    if (topic === '骑自行车') {
-      return '<g transform="translate(320 330)">' +
-        '<circle cx="0" cy="50" r="34" fill="none" stroke="#3b4a5a" stroke-width="7"/>' +
-        '<circle cx="100" cy="50" r="34" fill="none" stroke="#3b4a5a" stroke-width="7"/>' +
-        '<circle cx="0" cy="50" r="6" fill="#3b4a5a"/>' +
-        '<circle cx="100" cy="50" r="6" fill="#3b4a5a"/>' +
-        '<path d="M0 50 L44 6 L100 50 M44 6 L56 50 L0 50" fill="none" stroke="#5b8def" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<path d="M44 6 L40 -10 M40 -10 L58 -10" fill="none" stroke="#3b4a5a" stroke-width="5" stroke-linecap="round"/>' +
-        '<path d="M56 50 L50 26 L70 26" fill="none" stroke="#3b4a5a" stroke-width="5" stroke-linecap="round"/>' +
-        '</g>';
-    }
-    if (topic === '语文') {
-      return '<g transform="translate(330 300)">' +
-        '<path d="M0 0 Q30 -12 60 0 L60 60 Q30 46 0 60 Z" fill="#fffdf8" stroke="#c9a86a" stroke-width="4"/>' +
-        '<path d="M60 0 Q90 -12 120 0 L120 60 Q90 46 60 60 Z" fill="#fffdf8" stroke="#c9a86a" stroke-width="4"/>' +
-        '<path d="M12 18 H48 M12 32 H48 M72 18 H108 M72 32 H108" stroke="#d8c39a" stroke-width="4" stroke-linecap="round"/>' +
-        '</g>' +
-        '<g transform="translate(460 290) rotate(28)">' +
-        '<rect x="-5" y="0" width="10" height="64" rx="4" fill="#f2c86b"/>' +
-        '<path d="M-5 64 L0 76 L5 64 Z" fill="#5a4a42"/>' +
-        '</g>';
-    }
-    if (topic === '数学') {
-      return '<g transform="translate(300 290)">' +
-        '<rect x="0" y="0" width="140" height="86" rx="10" fill="#2f4a55" stroke="#c9a86a" stroke-width="6"/>' +
-        '<text x="70" y="54" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">2 + 3 = 5</text>' +
-        '</g>';
-    }
-    if (topic === '三字经') {
-      return '<g transform="translate(330 300)">' +
-        '<rect x="0" y="0" width="18" height="80" rx="6" fill="#c9a86a"/>' +
-        '<rect x="22" y="0" width="18" height="80" rx="6" fill="#d8b97a"/>' +
-        '<rect x="44" y="0" width="18" height="80" rx="6" fill="#c9a86a"/>' +
-        '<rect x="66" y="0" width="18" height="80" rx="6" fill="#d8b97a"/>' +
-        '<path d="M8 16 h44 M8 32 h44 M8 48 h44" stroke="#8b6b4a" stroke-width="3" opacity=".5"/>' +
-        '</g>';
-    }
-    if (topic === '成语') {
-      return '<g transform="translate(330 290)">' +
-        '<rect x="0" y="0" width="120" height="80" rx="12" fill="#fffdf8" stroke="#e06b4a" stroke-width="4"/>' +
-        '<path d="M20 26 H100 M20 44 H100 M20 62 H70" stroke="#d8c39a" stroke-width="4" stroke-linecap="round"/>' +
-        '<circle cx="100" cy="20" r="10" fill="#ffd166"/>' +
-        '</g>';
-    }
-    return '<g transform="translate(300 320)">' +
-      '<ellipse cx="70" cy="40" rx="90" ry="22" fill="#fff" opacity=".7"/>' +
-      '<path d="M-10 30 Q70 0 150 30 L150 44 Q70 18 -10 44 Z" fill="#ffb7c9"/>' +
-      '</g>' +
-      '<g fill="#fff3bf"><circle cx="180" cy="150" r="4"/><circle cx="520" cy="120" r="3"/><circle cx="420" cy="180" r="3"/></g>';
-  }
-
-  function buildStarBadge() {
-    return '<g transform="translate(610 130)">' +
-      '<circle r="30" fill="#ffd166"/>' +
-      '<path d="M0 -17 L5 -5 L18 -5 L8 3 L12 16 L0 8 L-12 16 L-8 3 L-18 -5 L-5 -5 Z" fill="#fff"/>' +
-      '</g>';
-  }
-
-  function buildArt() {
-    var night = state.night;
-    var soft = state.role === 'soft';
-    var pal = soft ? {
-      p: ['#ffe2cf', '#f4b091', '#dd8766'],
-      c: ['#ffe8f1', '#f8bfd4', '#e698b6'],
-      pInner: '#ffe9df',
-      cInner: '#fff0f6'
-    } : {
-      p: ['#dff3ff', '#8ec8eb', '#5599c2'],
-      c: ['#e9f8df', '#b7e0a9', '#86c178'],
-      pInner: '#eaf7ff',
-      cInner: '#f2fbe9'
-    };
-    var skyTop = night ? '#1b2553' : '#dff3ff';
-    var skyBot = night ? '#4b3f7d' : '#fff5dc';
-    var hillBack = night ? '#2d3f5f' : '#c6e6c4';
-    var hillFront = night ? '#25364f' : '#a9d69e';
-    var grassTop = night ? '#2f4a55' : '#cbe9ab';
-    var grassBot = night ? '#223740' : '#a6cf8a';
-    var treeA = night ? '#2a4a4a' : '#7fbf6a';
-    var treeB = night ? '#345a55' : '#8fce78';
-    var treeC = night ? '#223d3d' : '#6fb05f';
-    var trunk = night ? '#4a3a35' : '#8b6b4a';
-
-    var helmet = state.topic === '骑自行车';
-    var exprP = 'happy', exprC = 'happy';
-    if (state.role === 'firm') {
-      if (state.page < 2) { exprP = 'stern'; exprC = 'worried'; }
-      else if (state.page === 2) { exprP = 'sorry'; exprC = 'calm'; }
-      else { exprP = 'calm'; exprC = 'happy'; }
-    }
-
-    return '<svg viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg" role="img">' +
-      '<defs>' +
-      '<linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="' + skyTop + '"/>' +
-      '<stop offset="1" stop-color="' + skyBot + '"/>' +
-      '</linearGradient>' +
-      '<linearGradient id="grassG" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="' + grassTop + '"/>' +
-      '<stop offset="1" stop-color="' + grassBot + '"/>' +
-      '</linearGradient>' +
-      '<radialGradient id="furP" cx="38%" cy="30%" r="72%">' +
-      '<stop offset="0" stop-color="' + pal.p[0] + '"/>' +
-      '<stop offset="55%" stop-color="' + pal.p[1] + '"/>' +
-      '<stop offset="100%" stop-color="' + pal.p[2] + '"/>' +
-      '</radialGradient>' +
-      '<radialGradient id="furC" cx="38%" cy="30%" r="72%">' +
-      '<stop offset="0" stop-color="' + pal.c[0] + '"/>' +
-      '<stop offset="55%" stop-color="' + pal.c[1] + '"/>' +
-      '<stop offset="100%" stop-color="' + pal.c[2] + '"/>' +
-      '</radialGradient>' +
-      '<radialGradient id="blush" cx="50%" cy="50%" r="50%">' +
-      '<stop offset="0" stop-color="#ff8fb0" stop-opacity=".65"/>' +
-      '<stop offset="100%" stop-color="#ff8fb0" stop-opacity="0"/>' +
-      '</radialGradient>' +
-      '<filter id="fluff" x="-15%" y="-15%" width="130%" height="130%">' +
-      '<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>' +
-      '</filter>' +
-      '</defs>' +
-      '<rect width="720" height="440" fill="url(#skyG)"/>' +
-      (night ? buildNightSky() : buildDaySky()) +
-      '<path d="M0 340 Q140 285 280 330 T560 315 T720 338 L720 440 L0 440 Z" fill="' + hillBack + '"/>' +
-      '<path d="M0 360 Q170 330 340 358 T720 350 L720 440 L0 440 Z" fill="' + hillFront + '"/>' +
-      buildTrees(treeA, treeB, treeC, trunk, night) +
-      '<path d="M0 380 Q200 360 400 382 T720 376 L720 440 L0 440 Z" fill="url(#grassG)"/>' +
-      buildGrass(night) +
-      bunny(235, 205, 0.96, 'url(#furP)', pal.pInner, exprP, helmet, soft ? 'bow' : 'tie') +
-      bunny(475, 245, 0.72, 'url(#furC)', pal.cInner, exprC, helmet, soft ? 'bow' : 'tie') +
-      buildProp(state.topic, state.page, night) +
-      (state.page === state.story.length - 1 ? buildStarBadge() : '') +
-      '</svg>';
-  }
-
-  /* ---------- 渲染 ---------- */
+  function currentPage() { return stories[state.topic].pages[state.page]; }
   function render() {
-    var page = state.story[state.page];
-    if (!page) return;
-    var soft = state.role === 'soft';
-    $('#who').textContent = soft ? '橙粉妈妈 · 糯米' : '天青爸爸 · 团团';
-    $('#title').textContent = page.title;
-    $('#lines').textContent = page.text;
-    $('#art').innerHTML = buildArt();
-    $('#pageBadge').textContent = (state.page + 1) + ' / ' + state.story.length;
-    var card = $('#sceneCard');
-    card.className = 'scene-card ' + state.role + ' ' + (state.night ? 'night' : 'day');
-    var dots = '';
-    for (var i = 0; i < state.story.length; i++) {
-      dots += '<span class="dot' + (i === state.page ? ' on' : '') + '" data-i="' + i + '"></span>';
-    }
-    $('#dots').innerHTML = dots;
-    $('#btnScene').textContent = '场景：' + AGE_GROUPS[state.ageGroup].label + ' · ' + state.topic;
-    $('#btnRole').textContent = soft ? '角色：轻柔版 · 妈妈糯米' : '角色：反例版 · 爸爸团团';
-    $('#btnDay').textContent = state.night ? '🌙' : '☀️';
-    $('#prev').disabled = state.page === 0;
-    $('#next').disabled = state.page === state.story.length - 1;
-    updatePlayBtn();
-  }
-
-  function updatePlayBtn() {
-    var b = $('#btnPlay');
-    if (!b) return;
-    b.textContent = playing ? '⏹ 停止' : '▶ 播放';
-    b.className = 'play-btn' + (playing ? ' playing' : '');
-  }
-
-  /* ---------- 语音 ---------- */
-  function hasSystemTTS() {
-    return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
-  }
-
-  function getZhVoices() {
-    if (!hasSystemTTS()) return [];
-    var all = [];
-    try { all = window.speechSynthesis.getVoices() || []; } catch (e) { all = []; }
-    return all.filter(function(v) {
-      return /^zh/i.test(v.lang) || /chinese|中文|普通话/i.test(v.name);
+    var data=stories[state.topic], page=currentPage();
+    $("sceneLabel").textContent=data.label;
+    $("title").textContent=page[0];
+    $("text").textContent=state.role ? page[1].replace(/妈妈/g,"爸爸") : page[1];
+    $("count").textContent=(state.page+1)+" / "+data.pages.length;
+    $("eyebrow").textContent=state.role ? "绘本 · 爸爸陪伴" : "绘本 · 妈妈陪伴";
+    $("prevBtn").disabled=state.page===0;
+    $("nextBtn").disabled=state.page===data.pages.length-1;
+    $("card").classList.toggle("night",state.night);
+    $("themeBtn").textContent=state.night?"🌙 夜晚":"☀️ 白天";
+    $("roleBtn").textContent=state.role?"🐻 爸爸陪伴":"🐇 妈妈陪伴";
+    $("topic").value=state.topic;
+    var dots=$("progress"); dots.textContent="";
+    data.pages.forEach(function(_,i){
+      var d=document.createElement("span"); d.className="dot"+(i===state.page?" on":"");
+      d.setAttribute("aria-label","第"+(i+1)+"页"); dots.appendChild(d);
     });
   }
-
-  function findVoiceByName(name) {
-    if (!hasSystemTTS()) return null;
-    var all = [];
-    try { all = window.speechSynthesis.getVoices() || []; } catch (e) { all = []; }
-    for (var i = 0; i < all.length; i++) {
-      if (all[i].name === name) return all[i];
-    }
-    return null;
+  function move(delta) {
+    var last=stories[state.topic].pages.length-1;
+    var next=Math.max(0,Math.min(last,state.page+delta));
+    if(next!==state.page){ stop(); state.page=next; render(); }
   }
-
-  function ensureVoices(cb) {
-    if (!hasSystemTTS()) { cb(); return; }
-    var voices = [];
-    try { voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
-    if (voices.length) { cb(); return; }
-    var done = false;
-    function finish() {
-      if (done) return;
-      done = true;
-      try { window.speechSynthesis.onvoiceschanged = null; } catch (e) {}
-      cb();
-    }
-    try { window.speechSynthesis.onvoiceschanged = finish; } catch (e) {}
-    setTimeout(finish, 700);
-  }
-
-  function chooseVoiceMode() {
-    var v = state.voice || 'auto';
-    if (v.indexOf('online:') === 0) return { type: 'online', name: v.slice(7) };
-    if (v.indexOf('sys:') === 0) return { type: 'system', name: v.slice(4) };
-    if (hasSystemTTS()) {
-      var zh = getZhVoices();
-      for (var i = 0; i < zh.length; i++) {
-        if (/Natural|Neural|Online/i.test(zh[i].name)) {
-          return { type: 'system', name: zh[i].name };
-        }
-      }
-    }
-    return { type: 'online', name: 'youdao' };
-  }
-
-  function onlineUrl(name, text) {
-    var t = encodeURIComponent(text);
-    if (name === 'baidu') {
-      var spd = Math.max(1, Math.min(9, Math.round(state.rate * 5)));
-      return 'https://fanyi.baidu.com/gettts?lan=zh&text=' + t + '&spd=' + spd + '&source=web';
-    }
-    if (name === 'sogou') {
-      return 'https://fanyi.sogou.com/reventondc/synthesis?text=' + t + '&speed=' + state.rate + '&lang=zh-CHS&from=translateweb&speaker=6';
-    }
-    return 'https://dict.youdao.com/dictvoice?audio=' + t + '&le=zh';
-  }
-
-  function splitSentences(text) {
-    var arr = String(text).match(/[^。！？；!?;]+[。！？；!?;]?/g);
-    if (!arr) return [String(text)];
-    var parts = [];
-    var buf = '';
-    for (var i = 0; i < arr.length; i++) {
-      var s = arr[i];
-      if ((buf + s).length > 80 && buf) {
-        parts.push(buf);
-        buf = s;
-      } else {
-        buf += s;
-      }
-      if (buf.length > 160) {
-        parts.push(buf);
-        buf = '';
-      }
-    }
-    if (buf) parts.push(buf);
-    return parts;
-  }
-
-  function getAudio() {
-    var a = document.getElementById('ttsAudio');
-    if (!a) {
-      a = document.createElement('audio');
-      a.id = 'ttsAudio';
-      a.style.display = 'none';
-      document.body.appendChild(a);
-    }
-    return a;
-  }
-
-  function stopAll() {
-    playing = false;
-    testing = false;
-    token++;
-    if (hasSystemTTS()) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-    }
-    var a = document.getElementById('ttsAudio');
-    if (a) {
-      a.onended = null;
-      a.onerror = null;
-      try { a.pause(); } catch (e) {}
-    }
-    updatePlayBtn();
-  }
-
-  function playOnlinePage(myToken, name) {
-    var text = state.story[state.page].text;
-    var parts = splitSentences(text);
-    playOnlineParts(parts, 0, myToken, name);
-  }
-
-  function playOnlineParts(parts, idx, myToken, name) {
-    if (myToken !== token) return;
-    if (idx >= parts.length) { onPageDone(myToken); return; }
-    var audio = getAudio();
-    try { audio.pause(); } catch (e) {}
-    audio.onended = null;
-    audio.onerror = null;
-    audio.src = onlineUrl(name, parts[idx]);
-    try { audio.playbackRate = state.rate; } catch (e) {}
-    audio.onended = function() {
-      if (myToken !== token) return;
-      playOnlineParts(parts, idx + 1, myToken, name);
-    };
-    audio.onerror = function() {
-      if (myToken !== token) return;
-      playing = false;
-      testing = false;
-      updatePlayBtn();
-      toast('在线语音播放失败，请在设置里换一个音色');
-    };
-    var p = audio.play();
-    if (p && p.catch) {
-      p.catch(function() {
-        if (myToken !== token) return;
-        playing = false;
-        testing = false;
-        updatePlayBtn();
-        toast('播放被拦截，请再点一次播放按钮');
+  function play() {
+    var page=currentPage();
+    stop(); state.playing=true;
+    $("playBtn").textContent="⏹ 停止";
+    $("playBtn").classList.add("is-playing");
+    if(state.audioUrl) {
+      audio.src=state.audioUrl;
+      var promise=audio.play();
+      if(promise && promise.catch) promise.catch(function(){
+        stop(); toast("音频无法播放：检查 MP3 地址、HTTPS 和文件访问权限。");
       });
-    }
-  }
-
-  function playSystemPage(myToken, name) {
-    if (!hasSystemTTS()) {
-      toast('当前浏览器不支持系统语音，请切换在线音色');
-      playing = false;
-      updatePlayBtn();
       return;
     }
-    var text = state.story[state.page].text;
-    var u = new window.SpeechSynthesisUtterance(text);
-    u.lang = 'zh-CN';
-    var v = findVoiceByName(name);
-    if (v) u.voice = v;
-    u.rate = state.rate;
-    u.pitch = state.role === 'firm' ? 0.95 : 1.05;
-    u.onend = function() { onPageDone(myToken); };
-    u.onerror = function(e) {
-      if (myToken !== token) return;
-      if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
-      playing = false;
-      testing = false;
-      updatePlayBtn();
-      toast('系统语音失败：' + (e && e.error ? e.error : '未知'));
-    };
-    try { window.speechSynthesis.cancel(); } catch (e) {}
-    try { window.speechSynthesis.speak(u); } catch (e) {
-      playing = false;
-      updatePlayBtn();
-      toast('系统语音启动失败');
+    if(!synth || !window.SpeechSynthesisUtterance) {
+      stop(); toast("此浏览器没有可用的系统朗读。可在设置中填写 HTTPS MP3 地址。");
+      return;
     }
-  }
-
-  function onPageDone(myToken) {
-    if (myToken !== token) return;
-    if (playing && !testing && state.autoPlay && state.page < state.story.length - 1) {
-      state.page++;
-      render();
-      var mode = chooseVoiceMode();
-      if (mode.type === 'online') playOnlinePage(myToken, mode.name);
-      else playSystemPage(myToken, mode.name);
-    } else {
-      playing = false;
-      testing = false;
-      updatePlayBtn();
+    var text=page[1].replace(/妈妈/g,state.role?"爸爸":"妈妈");
+    var utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang="zh-CN"; utterance.rate=state.rate;
+    if(state.voice) {
+      var voices=synth.getVoices();
+      for(var i=0;i<voices.length;i++) if(voices[i].name===state.voice){utterance.voice=voices[i];break;}
     }
+    utterance.onend=function(){state.playing=false;$("playBtn").textContent="▶ 播放本页";$("playBtn").classList.remove("is-playing");};
+    utterance.onerror=function(){stop();toast("系统朗读启动失败，可试试 MP3 音频。");};
+    synth.speak(utterance);
   }
-
-  function startPlayback(isTest) {
-    if (playing) stopAll();
-    playing = true;
-    testing = !!isTest;
-    var myToken = ++token;
-    updatePlayBtn();
-    var mode = chooseVoiceMode();
-    if (mode.type === 'online') {
-      playOnlinePage(myToken, mode.name);
-    } else {
-      ensureVoices(function() {
-        if (myToken !== token) return;
-        playSystemPage(myToken, mode.name);
+  function populateVoices() {
+    if(!synth) return;
+    var list=$("voiceSelect"), old=state.voice, voices=synth.getVoices();
+    list.textContent="";
+    var auto=document.createElement("option"); auto.value=""; auto.textContent="自动选择中文音色"; list.appendChild(auto);
+    voices.filter(function(v){return /^zh/i.test(v.lang)||/chinese|中文|普通话/i.test(v.name);})
+      .forEach(function(v){
+        var opt=document.createElement("option"); opt.value=v.name; opt.textContent=v.name+"（"+v.lang+"）";
+        list.appendChild(opt);
       });
-    }
+    list.value=old;
   }
-
-  function togglePlay() {
-    if (playing) { stopAll(); return; }
-    startPlayback(false);
-  }
-
-  /* ---------- 翻页 ---------- */
-  function go(delta) {
-    var next = Math.max(0, Math.min(state.story.length - 1, state.page + delta));
-    if (next === state.page) return;
-    stopAll();
-    state.page = next;
-    render();
-  }
-
-  /* ---------- 弹层 ---------- */
-  function openSheet(sel) {
-    stopAll();
-    $$('.sheet').forEach(function(s) { s.hidden = true; });
-    var el = $(sel);
-    if (el) el.hidden = false;
-  }
-
-  function closeSheet(sel) {
-    var el = $(sel);
-    if (el) el.hidden = true;
-  }
-
-  function renderSceneSheet() {
-    var ageSeg = $('#ageSeg');
-    ageSeg.innerHTML = '';
-    Object.keys(AGE_GROUPS).forEach(function(key) {
-      var g = AGE_GROUPS[key];
-      var b = document.createElement('button');
-      b.textContent = g.label;
-      b.className = state.ageGroup === key ? 'on' : '';
-      b.onclick = function() {
-        stopAll();
-        state.ageGroup = key;
-        if (g.topics.indexOf(state.topic) === -1) state.topic = g.topics[0];
-        state.story = buildStory(state.ageGroup, state.topic, state.role === 'firm');
-        state.page = 0;
-        savePrefs();
-        renderSceneSheet();
-        render();
-      };
-      ageSeg.appendChild(b);
-    });
-
-    var topicList = $('#topicList');
-    topicList.innerHTML = '';
-    AGE_GROUPS[state.ageGroup].topics.forEach(function(t) {
-      var b = document.createElement('button');
-      b.className = 'topic-btn' + (state.topic === t ? ' on' : '');
-      b.textContent = t;
-      b.onclick = function() {
-        stopAll();
-        state.topic = t;
-        state.story = buildStory(state.ageGroup, state.topic, state.role === 'firm');
-        state.page = 0;
-        savePrefs();
-        render();
-        closeSheet('#sceneSheet');
-      };
-      topicList.appendChild(b);
-    });
-  }
-
-  function renderRoleSheet() {
-    $$('.role-card').forEach(function(card) {
-      card.classList.toggle('on', card.getAttribute('data-role') === state.role);
-      card.onclick = function() {
-        stopAll();
-        state.role = card.getAttribute('data-role');
-        state.story = buildStory(state.ageGroup, state.topic, state.role === 'firm');
-        state.page = 0;
-        savePrefs();
-        renderRoleSheet();
-        render();
-        closeSheet('#roleSheet');
-      };
-    });
-  }
-
-  function fillVoiceSelect() {
-    var sel = $('#voiceSelect');
-    if (!sel) return;
-    var html = '';
-    html += '<optgroup label="自动">';
-    html += '<option value="auto">自动（推荐）</option>';
-    html += '</optgroup>';
-    html += '<optgroup label="在线音色">';
-    html += '<option value="online:youdao">在线 · 有道女声</option>';
-    html += '<option value="online:baidu">在线 · 百度女声</option>';
-    html += '<option value="online:sogou">在线 · 搜狗女声</option>';
-    html += '</optgroup>';
-    var zh = getZhVoices();
-    if (zh.length) {
-      html += '<optgroup label="系统音色">';
-      for (var i = 0; i < zh.length; i++) {
-        html += '<option value="sys:' + esc(zh[i].name) + '">' + esc(zh[i].name) + ' (' + esc(zh[i].lang) + ')</option>';
-      }
-      html += '</optgroup>';
-    }
-    sel.innerHTML = html;
-    var found = false;
-    for (var j = 0; j < sel.options.length; j++) {
-      if (sel.options[j].value === state.voice) { found = true; break; }
-    }
-    if (!found) state.voice = 'auto';
-    sel.value = state.voice;
-  }
-
-  /* ---------- 持久化 ---------- */
-  function savePrefs() {
-    try {
-      localStorage.setItem('bunny-prefs-v5', JSON.stringify({
-        ageGroup: state.ageGroup,
-        topic: state.topic,
-        role: state.role,
-        night: state.night,
-        rate: state.rate,
-        voice: state.voice,
-        autoPlay: state.autoPlay,
-        dsKeyA: state.dsKeyA,
-        dsKeyB: state.dsKeyB,
-        dsMid: state.dsMid,
-        dsJoin: state.dsJoin,
-        apiUrl: state.apiUrl
-      }));
-    } catch (e) {}
-  }
-
-  function loadPrefs() {
-    try {
-      var raw = localStorage.getItem('bunny-prefs-v5');
-      if (!raw) return;
-      var p = JSON.parse(raw);
-      if (p.ageGroup && AGE_GROUPS[p.ageGroup]) state.ageGroup = p.ageGroup;
-      if (AGE_GROUPS[state.ageGroup].topics.indexOf(p.topic) !== -1) state.topic = p.topic;
-      if (p.role === 'soft' || p.role === 'firm') state.role = p.role;
-      if (typeof p.night === 'boolean') state.night = p.night;
-      if (typeof p.rate === 'number' && p.rate >= 0.6 && p.rate <= 1.4) state.rate = p.rate;
-      if (typeof p.voice === 'string' && p.voice) state.voice = p.voice;
-      if (typeof p.autoPlay === 'boolean') state.autoPlay = p.autoPlay;
-      if (typeof p.dsKeyA === 'string') state.dsKeyA = p.dsKeyA;
-      if (typeof p.dsKeyB === 'string') state.dsKeyB = p.dsKeyB;
-      if (typeof p.dsMid === 'string' && p.dsMid) state.dsMid = p.dsMid;
-      if (typeof p.dsJoin === 'boolean') state.dsJoin = p.dsJoin;
-      if (typeof p.apiUrl === 'string' && p.apiUrl) state.apiUrl = p.apiUrl;
-    } catch (e) {}
-  }
-
-  /* ---------- Toast ---------- */
-  function toast(msg) {
-    var el = $('#toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.className = 'toast show';
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function() {
-      el.className = 'toast';
-    }, 2800);
-  }
-
-  /* ---------- DeepSeek Key 拼接 ----------
-     【前段】state.dsKeyA
-     【中段】state.dsMid（默认 zxc）
-     【后段】state.dsKeyB
-     规则：显式开关 dsJoin，不做长度/后缀猜测。
-     只填前段、后段留空 → 前段 + 中段
-     前段和后段都填     → 前段 + 中段 + 后段
-     关闭拼接           → 直接用前段
-  */
-  function getDSKey() {
-    var a = String(state.dsKeyA || '').trim();   // 【Key 前段】
-    var b = String(state.dsKeyB || '').trim();   // 【Key 后段】
-    var mid = String(state.dsMid || '');         // 【固定中段】
-    if (!a && !b) return '';
-    if (!state.dsJoin) return a;
-    return a + mid + b;
-  }
-
-  function extractJson(s) {
-    s = String(s || '');
-    var i = s.indexOf('{');
-    var j = s.lastIndexOf('}');
-    if (i >= 0 && j > i) return s.slice(i, j + 1);
-    return s;
-  }
-
-  function aiGenerate() {
-    var key = getDSKey();
-    if (!key) { toast('请先在设置里填写 DeepSeek Key 前段（后段可留空）'); return; }
-    var btn = $('#btnAI');
-    if (btn.disabled) return;
-    btn.disabled = true;
-    var oldText = btn.textContent;
-    btn.textContent = '✨ 正在生成…';
-    stopAll();
-
-    var n = 6 + Math.floor(Math.random() * 5);
-    var ageLabel = AGE_GROUPS[state.ageGroup].label;
-    var soft = state.role === 'soft';
-    var K = soft ? '糯米' : '团团';
-    var P = soft ? '妈妈' : '爸爸';
-    var roleDesc = soft
-      ? '妈妈温柔耐心，一步一步鼓励孩子完成，语气温暖。'
-      : '爸爸一开始有点急躁，催促孩子，孩子紧张；然后爸爸意识到错误，真诚道歉，放慢声音陪孩子一起完成。重点是道歉和修复，不要写暴力、打骂、羞辱。';
-    var system = '你是一位优秀的儿童绘本作家。请根据用户给出的年龄、主题、角色和页数，创作一本适合朗读的中文绘本。' +
-      '要求：1. 每页有 title（不超过 10 个字）和 text（60-140 个字，语言简单温暖有画面感）。' +
-      '2. 内容健康、安全、有教育意义，不出现暴力、恐吓、羞辱、危险行为。' +
-      '3. 必须返回 JSON，格式为 {"pages":[{"title":"","text":""}]}，不要输出其他文字。';
-    var user = '年龄：' + ageLabel + '\n主题：' + state.topic + '\n主角：' + P + '和' + K + '\n页数：' + n + '\n角色设定：' + roleDesc;
-    var body = {
-      model: 'deepseek-chat',
-      messages: [
-        { role: 'system', content: system },
-        { role: 'user', content: user }
-      ],
-      temperature: 0.9,
-      response_format: { type: 'json_object' }
-    };
-
-    var ctrl = null;
-    try { ctrl = new AbortController(); } catch (e) {}
-    var timer = setTimeout(function() { if (ctrl) ctrl.abort(); }, 40000);
-    var opts = {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + key
-      },
-      body: JSON.stringify(body)
-    };
-    if (ctrl) opts.signal = ctrl.signal;
-
-    fetch(state.apiUrl, opts).then(function(res) {
-      clearTimeout(timer);
-      if (!res.ok) {
-        return res.text().then(function(t) {
-          throw new Error('HTTP ' + res.status + ' ' + t.slice(0, 80));
-        });
-      }
-      return res.json();
-    }).then(function(data) {
-      var content = '';
-      try { content = data.choices[0].message.content; } catch (e) { throw new Error('返回格式异常'); }
-      content = extractJson(content);
-      var parsed = JSON.parse(content);
-      if (!parsed || !Array.isArray(parsed.pages) || parsed.pages.length < 1) throw new Error('没有生成页面');
-      var pages = [];
-      for (var i = 0; i < parsed.pages.length && i < 10; i++) {
-        var p = parsed.pages[i] || {};
-        var text = (p.text || '').toString().trim();
-        if (!text) continue;
-        var title = (p.title || '').toString().trim();
-        if (!title) title = '第' + (i + 1) + '页';
-        pages.push({ title: title.slice(0, 14), text: text });
-      }
-      if (pages.length < 3) throw new Error('生成内容太少');
-      state.story = pages;
-      state.page = 0;
-      render();
-      toast('AI 已生成 ' + pages.length + ' 页新故事');
-    }).catch(function(err) {
-      clearTimeout(timer);
-      state.story = buildStory(state.ageGroup, state.topic, state.role === 'firm');
-      state.page = 0;
-      render();
-      toast('AI 失败：' + (err && err.message ? err.message : '网络错误') + '，已用本地故事');
-    }).then(function() {
-      btn.disabled = false;
-      btn.textContent = oldText;
-    });
-  }
-
-  function localRandom() {
-    stopAll();
-    var topics = AGE_GROUPS[state.ageGroup].topics;
-    var others = topics.filter(function(t) { return t !== state.topic; });
-    var pool = others.length ? others : topics;
-    state.topic = pool[Math.floor(Math.random() * pool.length)];
-    state.story = buildStory(state.ageGroup, state.topic, state.role === 'firm');
-    state.page = 0;
-    savePrefs();
-    render();
-    toast('已随机切换到：' + state.topic);
-  }
-
-  /* ---------- 事件 ---------- */
-  on($('#btnScene'), 'click', function() { renderSceneSheet(); openSheet('#sceneSheet'); });
-  on($('#btnRole'), 'click', function() { renderRoleSheet(); openSheet('#roleSheet'); });
-  on($('#btnDay'), 'click', function() {
-    state.night = !state.night;
-    savePrefs();
-    render();
+  $("topic").addEventListener("change",function(){stop();state.topic=this.value;state.page=0;render();});
+  $("roleBtn").addEventListener("click",function(){stop();state.role=1-state.role;render();});
+  $("themeBtn").addEventListener("click",function(){state.night=!state.night;render();});
+  $("playBtn").addEventListener("click",function(){state.playing?stop():play();});
+  $("prevBtn").addEventListener("click",function(){move(-1);});
+  $("nextBtn").addEventListener("click",function(){move(1);});
+  $("settingsBtn").addEventListener("click",function(){$("settings").hidden=false;});
+  $("closeSettings").addEventListener("click",function(){$("settings").hidden=true;});
+  $("settings").addEventListener("click",function(e){if(e.target===$("settings"))$("settings").hidden=true;});
+  $("voiceSelect").addEventListener("change",function(){state.voice=this.value;});
+  $("rate").addEventListener("input",function(){state.rate=Number(this.value);$("rateLabel").textContent=state.rate.toFixed(2);});
+  $("audioUrl").addEventListener("change",function(){state.audioUrl=this.value.trim();});
+  $("testBtn").addEventListener("click",function(){$("settings").hidden=true;play();});
+  $("stopBtn").addEventListener("click",stop);
+  audio.addEventListener("ended",function(){state.playing=false;$("playBtn").textContent="▶ 播放本页";$("playBtn").classList.remove("is-playing");});
+  audio.addEventListener("error",function(){stop();toast("MP3 加载失败，请确认链接直接指向可访问的音频文件。");});
+  var scene=document.querySelector(".scene");
+  scene.addEventListener("touchstart",function(e){touchX=e.changedTouches[0].clientX;},{passive:true});
+  scene.addEventListener("touchend",function(e){
+    if(touchX===null)return;
+    var dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)>55)move(dx<0?1:-1);
+    touchX=null;
+  },{passive:true});
+  document.addEventListener("keydown",function(e){
+    if(!$("settings").hidden)return;
+    if(e.key==="ArrowLeft")move(-1);
+    if(e.key==="ArrowRight")move(1);
+    if(e.key==="Escape")$("settings").hidden=true;
   });
-  on($('#btnPlay'), 'click', togglePlay);
-
-  on($('#btnSettings'), 'click', function() {
-    $('#rateRange').value = state.rate;
-    $('#rateVal').textContent = state.rate.toFixed(2);
-    $('#autoPlay').checked = state.autoPlay;
-    /* 【回填 Key 三段】 */
-    $('#dsKeyA').value = state.dsKeyA;
-    $('#dsMid').value = state.dsMid;
-    $('#dsKeyB').value = state.dsKeyB;
-    $('#dsJoin').checked = state.dsJoin;
-    $('#apiUrl').value = state.apiUrl;
-    fillVoiceSelect();
-    openSheet('#settingsSheet');
-  });
-
-  on($('#prev'), 'click', function() { go(-1); });
-  on($('#next'), 'click', function() { go(1); });
-
-  on($('#dots'), 'click', function(e) {
-    var dot = e.target;
-    if (!dot || dot.className.indexOf('dot') === -1) return;
-    var idx = parseInt(dot.getAttribute('data-i'), 10);
-    if (isNaN(idx) || idx === state.page) return;
-    stopAll();
-    state.page = idx;
-    render();
-  });
-
-  on($('#rateRange'), 'input', function(e) {
-    state.rate = Number(e.target.value);
-    $('#rateVal').textContent = state.rate.toFixed(2);
-    savePrefs();
-  });
-
-  on($('#autoPlay'), 'change', function(e) {
-    state.autoPlay = e.target.checked;
-    savePrefs();
-  });
-
-  on($('#voiceSelect'), 'change', function(e) {
-    state.voice = e.target.value;
-    savePrefs();
-    stopAll();
-  });
-
-  /* 【Key 前段】输入 */
-  on($('#dsKeyA'), 'change', function(e) {
-    state.dsKeyA = e.target.value.trim();
-    savePrefs();
-  });
-  /* 【Key 中段】输入 */
-  on($('#dsMid'), 'change', function(e) {
-    state.dsMid = e.target.value;
-    savePrefs();
-  });
-  /* 【Key 后段】输入 */
-  on($('#dsKeyB'), 'change', function(e) {
-    state.dsKeyB = e.target.value.trim();
-    savePrefs();
-  });
-  /* 拼接开关 */
-  on($('#dsJoin'), 'change', function(e) {
-    state.dsJoin = e.target.checked;
-    savePrefs();
-  });
-
-  on($('#apiUrl'), 'change', function(e) {
-    state.apiUrl = e.target.value.trim() || 'https://api.deepseek.com/chat/completions';
-    savePrefs();
-  });
-
-  on($('#btnAI'), 'click', aiGenerate);
-  on($('#btnLocal'), 'click', function() {
-    localRandom();
-  });
-  on($('#btnTestVoice'), 'click', function() {
-    closeSheet('#settingsSheet');
-    startPlayback(true);
-    toast('正在测试语音…');
-  });
-
-  $$('[data-close]').forEach(function(btn) {
-    on(btn, 'click', function() {
-      var sheet = btn.closest('.sheet');
-      if (sheet) sheet.hidden = true;
-    });
-  });
-
-  $$('.sheet').forEach(function(sheet) {
-    on(sheet, 'click', function(e) {
-      if (e.target === sheet) sheet.hidden = true;
-    });
-  });
-
-  /* 触摸滑动 */
-  var touchX = null;
-  var touchY = null;
-  var card = $('#sceneCard');
-  on(card, 'touchstart', function(e) {
-    if (e.touches.length !== 1) return;
-    touchX = e.touches[0].clientX;
-    touchY = e.touches[0].clientY;
-  }, { passive: true });
-  on(card, 'touchend', function(e) {
-    if (touchX === null) return;
-    var t = e.changedTouches[0];
-    var dx = t.clientX - touchX;
-    var dy = t.clientY - touchY;
-    touchX = null;
-    touchY = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-      go(dx < 0 ? 1 : -1);
-    }
-  }, { passive: true });
-
-  /* 键盘 */
-  on(document, 'keydown', function(e) {
-    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
-    if (e.key === 'ArrowLeft') go(-1);
-    if (e.key === 'ArrowRight') go(1);
-  });
-
-  /* 启动 */
-  loadPrefs();
-  if (!AGE_GROUPS[state.ageGroup]) state.ageGroup = '1-5';
-  if (AGE_GROUPS[state.ageGroup].topics.indexOf(state.topic) === -1) {
-    state.topic = AGE_GROUPS[state.ageGroup].topics[0];
-  }
-  state.story = buildStory(state.ageGroup, state.topic, state.role === 'firm');
+  if(synth){populateVoices();synth.onvoiceschanged=populateVoices;}
   render();
-  fillVoiceSelect();
-
-  if (hasSystemTTS()) {
-    try {
-      window.speechSynthesis.getVoices();
-      if (window.speechSynthesis.addEventListener) {
-        window.speechSynthesis.addEventListener('voiceschanged', function() {
-          fillVoiceSelect();
-        });
-      }
-    } catch (e) {}
-  }
 })();
 </script>
 </body>

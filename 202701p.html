@@ -9,8 +9,8 @@
   html, body { margin: 0; min-height: 100%; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #fff7f3;
-    color: #49364a;
+    background: #fff8f4;
+    color: #3f3038;
     overflow-x: hidden;
   }
   button, select, input { font: inherit; }
@@ -19,7 +19,7 @@
   .app {
     max-width: 820px;
     margin: 0 auto;
-    padding: max(12px, env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+    padding: max(12px, env(safe-area-inset-top)) 14px calc(26px + env(safe-area-inset-bottom));
   }
 
   /* 顶部 */
@@ -34,10 +34,12 @@
   .brand-icon { font-size: 1.1em; }
   .icon-btn {
     width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid #eadfe3; background: #fff; color: #49364a;
+    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
     box-shadow: 0 2px 10px #d8a9b533;
     display: grid; place-items: center; font-size: 18px; flex: 0 0 auto;
   }
+
+  /* 顶部精简控制条 */
   .controls {
     display: flex; gap: 8px; align-items: center;
     overflow-x: auto; padding: 4px 0 10px;
@@ -46,7 +48,7 @@
   .controls::-webkit-scrollbar { display: none; }
   .chip {
     flex: 0 0 auto; white-space: nowrap;
-    border: 1px solid #eadfe3; background: #fff; color: #49364a;
+    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
     border-radius: 999px; padding: 10px 13px;
     font-size: 13.5px; font-weight: 600;
     box-shadow: 0 2px 10px #d8a9b533;
@@ -61,10 +63,9 @@
     font-size: 14.5px; font-weight: 800;
     box-shadow: 0 4px 16px #e7849b66;
   }
-  .play-btn.playing { background: #3b82f6; box-shadow: 0 4px 16px #3b82f666; }
+  .play-btn.playing { background: #4f8ef7; box-shadow: 0 4px 16px #4f8ef766; }
 
   /* 场景卡片 */
-  .stage { margin-top: 2px; }
   .scene-card {
     border-radius: 28px; padding: 14px;
     box-shadow: 0 10px 30px #956b6b22;
@@ -72,9 +73,9 @@
     touch-action: pan-y;
     user-select: none;
   }
-  .scene-card.soft.day { background: linear-gradient(180deg, #fff9f4, #ffe9e2); }
+  .scene-card.soft.day { background: linear-gradient(180deg, #fffaf6, #ffeae3); }
   .scene-card.soft.night { background: linear-gradient(180deg, #2a2350, #3b2f5e); color: #fff; }
-  .scene-card.firm.day { background: linear-gradient(180deg, #f5fcff, #e2f6ee); }
+  .scene-card.firm.day { background: linear-gradient(180deg, #f6fcff, #e3f6ee); }
   .scene-card.firm.night { background: linear-gradient(180deg, #1d2a56, #243b56); color: #fff; }
 
   .scene-head {
@@ -83,7 +84,7 @@
   }
   .who {
     font-size: 12.5px; font-weight: 700;
-    background: rgba(255,255,255,.78); color: #49364a;
+    background: rgba(255,255,255,.8); color: #3f3038;
     padding: 5px 10px; border-radius: 999px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     max-width: 70%;
@@ -116,7 +117,7 @@
   }
   .dot {
     width: 7px; height: 7px; border-radius: 50%;
-    background: rgba(73,54,74,.18); cursor: pointer;
+    background: rgba(63,48,56,.18); cursor: pointer;
     transition: width .2s, background .2s;
   }
   .dot.on { width: 22px; border-radius: 999px; background: #f28fa1; }
@@ -128,7 +129,7 @@
     gap: 10px; margin-top: 12px;
   }
   .nav-btn {
-    border: 1px solid #eadfe3; background: #fff; color: #49364a;
+    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
     border-radius: 999px; padding: 10px 16px; min-height: 44px;
     font-size: 14.5px; font-weight: 700;
     box-shadow: 0 2px 10px #d8a9b533;
@@ -162,7 +163,7 @@
   .sheet-head h3 { margin: 0; font-size: 18px; }
   .close {
     width: 38px; height: 38px; border-radius: 50%;
-    border: 1px solid #eadfe3; background: #fff; color: #49364a;
+    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
     font-size: 16px;
   }
 
@@ -173,14 +174,14 @@
   }
   .seg { display: flex; gap: 8px; }
   .seg button {
-    flex: 1; border: 1px solid #eadfe3; background: #fff; color: #49364a;
+    flex: 1; border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
     border-radius: 14px; padding: 11px 8px; font-size: 14px; font-weight: 700;
   }
   .seg button.on { background: #f28fa1; border-color: #f28fa1; color: #fff; }
 
   .topic-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .topic-btn {
-    border: 1px solid #eadfe3; background: #fff; color: #49364a;
+    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
     border-radius: 14px; padding: 12px 6px; font-size: 13.5px; font-weight: 700;
   }
   .topic-btn.on { background: #7ba7c9; border-color: #7ba7c9; color: #fff; }
@@ -188,7 +189,7 @@
   .role-list { display: grid; gap: 10px; margin-top: 14px; }
   .role-card {
     display: flex; align-items: center; gap: 12px; text-align: left;
-    border: 1px solid #eadfe3; background: #fff; color: #49364a;
+    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
     border-radius: 18px; padding: 14px; width: 100%;
   }
   .role-card.on { border-color: #f28fa1; box-shadow: 0 0 0 2px #f28fa1 inset; }
@@ -196,12 +197,8 @@
   .role-card b { display: block; font-size: 14.5px; margin-bottom: 2px; }
   .role-card small { display: block; font-size: 12.5px; color: #8b7b84; line-height: 1.45; }
 
-  select[multiple], select, input[type="range"] { width: 100%; }
-  select {
-    border: 1px solid #eadfe3; background: #fff; color: #49364a;
-    border-radius: 12px; padding: 10px; outline: none;
-  }
-  input[type="range"] { accent-color: #f28fa1; }
+  select { width: 100%; border: 1px solid #f0e2e6; background: #fff; color: #3f3038; border-radius: 12px; padding: 10px; outline: none; }
+  input[type="range"] { width: 100%; accent-color: #f28fa1; }
   .check-row label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
   .primary-btn {
     width: 100%; border: 0; border-radius: 14px; padding: 12px;
@@ -209,7 +206,7 @@
     margin-bottom: 8px;
   }
   .small-btn {
-    border: 1px solid #eadfe3; background: #fff; color: #49364a;
+    border: 1px solid #f0e2e6; background: #fff; color: #3f3038;
     border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600;
     margin: 4px 6px 0 0;
   }
@@ -273,7 +270,7 @@
   <p class="footnote">点击播放，自动翻页朗读；可在设置里调整语速、音色和自动翻页。</p>
 </div>
 
-<!-- 场景选择 -->
+<!-- 场景 -->
 <div class="sheet" id="sceneSheet" hidden>
   <div class="sheet-card">
     <div class="sheet-head">
@@ -291,7 +288,7 @@
   </div>
 </div>
 
-<!-- 角色选择 -->
+<!-- 角色 -->
 <div class="sheet" id="roleSheet" hidden>
   <div class="sheet-card">
     <div class="sheet-head">
@@ -326,12 +323,22 @@
     </div>
 
     <div class="field">
+      <div class="field-label">语音引擎</div>
+      <div class="seg" id="ttsEngineSeg">
+        <button data-engine="auto">自动</button>
+        <button data-engine="system">系统语音</button>
+        <button data-engine="online">在线语音</button>
+      </div>
+      <p class="muted" style="margin-top:6px">夸克等内置浏览器可能屏蔽系统语音，自动模式会切到在线普通话。</p>
+    </div>
+
+    <div class="field">
       <label class="field-label" for="rateRange">语速 <span id="rateVal"></span></label>
       <input id="rateRange" type="range" min="0.6" max="1.4" step="0.02">
     </div>
 
     <div class="field">
-      <label class="field-label" for="voiceSelect">音色（设备中文语音）</label>
+      <label class="field-label" for="voiceSelect">系统音色（仅系统语音可用时生效）</label>
       <select id="voiceSelect"></select>
       <button id="refreshVoices" class="small-btn">刷新音色</button>
     </div>
@@ -347,7 +354,7 @@
     </div>
 
     <p class="muted">
-      录音功能已移除；朗读使用设备普通话 TTS。若没有声音，请到系统设置下载中文语音包，或换用 Chrome / Edge / Safari。
+      录音功能已移除。若仍无声，请在浏览器右上角菜单选择“在系统浏览器打开”，或确认手机已安装中文语音包。
     </p>
   </div>
 </div>
@@ -376,42 +383,39 @@ const state = {
   story: [],
   rate: 0.92,
   voiceName: '',
-  autoPlay: true
+  autoPlay: true,
+  engine: 'auto' // auto | system | online
 };
 
 let isPlaying = false;
 let speakToken = 0;
 let currentUtter = null;
+let currentAudio = null;
 let noZhWarned = false;
 let toastTimer = null;
+let onlineFailed = false;
 
-/* ---------- 本地随机故事 ---------- */
+/* ---------- 本地故事 ---------- */
 const CARE = {
   刷牙: {
-    action: '刷牙',
-    tool: '小牙刷',
-    prep: '挤一点牙膏',
-    prepFirm: '挤好牙膏',
+    action: '刷牙', tool: '小牙刷',
+    prep: '挤一点牙膏', prepFirm: '挤好牙膏',
     step: '轻轻刷牙齿的外面、里面和咬咬面',
     finish: '把牙膏泡泡吐进小水池，不吞泡泡',
     clean: '小牙齿刷得干干净净',
     rhyme: '一，牙膏挤一点；二，轻刷两分钟；三，泡泡吐干净。'
   },
   洗脸: {
-    action: '洗脸',
-    tool: '小毛巾',
-    prep: '用温水打湿毛巾',
-    prepFirm: '用温水打湿毛巾',
+    action: '洗脸', tool: '小毛巾',
+    prep: '用温水打湿毛巾', prepFirm: '用温水打湿毛巾',
     step: '轻轻擦额头和脸颊',
     finish: '擦擦下巴，把毛巾晾好',
     clean: '小脸洗得干干净净',
     rhyme: '一，湿毛巾；二，轻擦脸；三，把毛巾晾好。'
   },
   洗澡: {
-    action: '洗澡',
-    tool: '睡衣和浴巾',
-    prep: '请大人帮忙试好水温',
-    prepFirm: '请大人帮忙试好水温',
+    action: '洗澡', tool: '睡衣和浴巾',
+    prep: '请大人帮忙试好水温', prepFirm: '请大人帮忙试好水温',
     step: '轻轻洗手脚和身体',
     finish: '请大人帮忙冲净泡泡，再擦干',
     clean: '换上干净睡衣',
@@ -531,27 +535,30 @@ function buildStory(ageGroup, topic, firm) {
   return buildEnglish(firm, k, parent);
 }
 
-/* ---------- SVG 插画 ---------- */
+/* ---------- 新兔子插画 ---------- */
 function bunny(x, y, s, color, inner, expr, helmet) {
-  const eye = cx => `<circle cx="${cx}" cy="-4" r="6.5" fill="#3a2b33"/><circle cx="${cx - 2}" cy="-6" r="2.1" fill="#fff"/>`;
-
+  const eye = cx => `
+    <ellipse cx="${cx}" cy="-2" rx="7" ry="8.5" fill="#3a2b33"/>
+    <circle cx="${cx - 2.2}" cy="-5" r="2.6" fill="#fff"/>
+    <circle cx="${cx + 2.2}" cy="1.5" r="1.2" fill="#fff" opacity=".7"/>
+  `;
   let brows = '';
   if (expr === 'stern') {
-    brows = `<path d="M-35 -22 L-14 -14" stroke="#5a3b44" stroke-width="3.2" stroke-linecap="round"/><path d="M35 -22 L14 -14" stroke="#5a3b44" stroke-width="3.2" stroke-linecap="round"/>`;
+    brows = `<path d="M-35 -22 L-14 -14" stroke="#5a3b44" stroke-width="3.4" stroke-linecap="round"/><path d="M35 -22 L14 -14" stroke="#5a3b44" stroke-width="3.4" stroke-linecap="round"/>`;
   } else if (expr === 'worried') {
     brows = `<path d="M-35 -12 L-14 -20" stroke="#5a3b44" stroke-width="3" stroke-linecap="round"/><path d="M35 -12 L14 -20" stroke="#5a3b44" stroke-width="3" stroke-linecap="round"/>`;
   } else if (expr === 'sorry') {
     brows = `<path d="M-35 -14 L-14 -22" stroke="#5a3b44" stroke-width="3" stroke-linecap="round"/><path d="M35 -14 L14 -22" stroke="#5a3b44" stroke-width="3" stroke-linecap="round"/>`;
   }
 
-  let mouth = 'M-11 18 Q0 30 11 18';
-  if (expr === 'worried') mouth = 'M-10 25 Q0 16 10 25';
-  else if (expr === 'stern') mouth = 'M-10 22 L10 22';
-  else if (expr === 'sorry') mouth = 'M-10 22 Q0 17 10 22';
-  else if (expr === 'calm') mouth = 'M-9 20 Q0 24 9 20';
+  let mouth = 'M-10 19 Q0 28 10 19';
+  if (expr === 'worried') mouth = 'M-9 24 Q0 16 9 24';
+  else if (expr === 'stern') mouth = 'M-9 21 L9 21';
+  else if (expr === 'sorry') mouth = 'M-9 22 Q0 18 9 22';
+  else if (expr === 'calm') mouth = 'M-8 20 Q0 23 8 20';
 
   const sweat = expr === 'worried'
-    ? `<path d="M50 -18 q7 11 0 18 q-7 -7 0 -18" fill="#8fd3ff"/>`
+    ? `<path d="M50 -16 q6 10 0 17 q-6 -7 0 -17" fill="#8fd3ff"/>`
     : '';
 
   const helmetSvg = helmet ? `
@@ -561,23 +568,40 @@ function bunny(x, y, s, color, inner, expr, helmet) {
     <path d="M32 -44 Q30 -22 14 -9" fill="none" stroke="#e06b4a" stroke-width="3" stroke-linecap="round"/>
   ` : '';
 
+  // 新造型：圆头、长耳、短身、短手、短脚、白肚皮、腮红
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="-34" cy="180" rx="26" ry="15" fill="${color}"/>
-    <ellipse cx="34" cy="180" rx="26" ry="15" fill="${color}"/>
-    <ellipse cx="0" cy="105" rx="72" ry="78" fill="${color}"/>
-    <ellipse cx="0" cy="112" rx="42" ry="52" fill="#fff" opacity=".22"/>
-    <ellipse cx="-28" cy="-75" rx="17" ry="58" transform="rotate(-8 -28 -75)" fill="${color}"/>
-    <ellipse cx="28" cy="-75" rx="17" ry="58" transform="rotate(8 28 -75)" fill="${color}"/>
-    <ellipse cx="-28" cy="-78" rx="8" ry="40" transform="rotate(-8 -28 -78)" fill="${inner}"/>
-    <ellipse cx="28" cy="-78" rx="8" ry="40" transform="rotate(8 28 -78)" fill="${inner}"/>
-    <ellipse cx="0" cy="0" rx="62" ry="55" fill="${color}"/>
-    <ellipse cx="-42" cy="12" rx="11" ry="6" fill="#ff9db5" opacity=".65"/>
-    <ellipse cx="42" cy="12" rx="11" ry="6" fill="#ff9db5" opacity=".65"/>
-    ${eye(-24)}${eye(24)}
+    <!-- 脚 -->
+    <ellipse cx="-30" cy="168" rx="24" ry="14" fill="${color}"/>
+    <ellipse cx="30" cy="168" rx="24" ry="14" fill="${color}"/>
+    <ellipse cx="-30" cy="172" rx="18" ry="8" fill="${inner}" opacity=".75"/>
+    <ellipse cx="30" cy="172" rx="18" ry="8" fill="${inner}" opacity=".75"/>
+    <!-- 身体 -->
+    <ellipse cx="0" cy="105" rx="64" ry="70" fill="${color}"/>
+    <ellipse cx="0" cy="112" rx="38" ry="48" fill="#fff" opacity=".28"/>
+    <!-- 耳朵 -->
+    <g>
+      <ellipse cx="-26" cy="-78" rx="15" ry="54" transform="rotate(-8 -26 -78)" fill="${color}"/>
+      <ellipse cx="26" cy="-78" rx="15" ry="54" transform="rotate(8 26 -78)" fill="${color}"/>
+      <ellipse cx="-26" cy="-80" rx="7" ry="38" transform="rotate(-8 -26 -80)" fill="${inner}"/>
+      <ellipse cx="26" cy="-80" rx="7" ry="38" transform="rotate(8 26 -80)" fill="${inner}"/>
+    </g>
+    <!-- 头 -->
+    <ellipse cx="0" cy="0" rx="58" ry="52" fill="${color}"/>
+    <ellipse cx="-8" cy="-8" rx="38" ry="30" fill="#fff" opacity=".12"/>
+    <!-- 腮红 -->
+    <ellipse cx="-40" cy="14" rx="11" ry="6" fill="#ff9db5" opacity=".62"/>
+    <ellipse cx="40" cy="14" rx="11" ry="6" fill="#ff9db5" opacity=".62"/>
+    <!-- 眼、眉、嘴 -->
+    ${eye(-22)}${eye(22)}
     ${brows}
     <path d="${mouth}" fill="none" stroke="#5a3b44" stroke-width="3.2" stroke-linecap="round"/>
-    <ellipse cx="-70" cy="95" rx="18" ry="30" transform="rotate(20 -70 95)" fill="${color}"/>
-    <ellipse cx="70" cy="95" rx="18" ry="30" transform="rotate(-20 70 95)" fill="${color}"/>
+    <!-- 鼻子 -->
+    <ellipse cx="0" cy="10" rx="4.5" ry="3.2" fill="#e7859b"/>
+    <!-- 手 -->
+    <ellipse cx="-62" cy="96" rx="16" ry="28" transform="rotate(18 -62 96)" fill="${color}"/>
+    <ellipse cx="62" cy="96" rx="16" ry="28" transform="rotate(-18 62 96)" fill="${color}"/>
+    <ellipse cx="-65" cy="112" rx="10" ry="12" transform="rotate(18 -65 112)" fill="${inner}" opacity=".8"/>
+    <ellipse cx="65" cy="112" rx="10" ry="12" transform="rotate(-18 65 112)" fill="${inner}" opacity=".8"/>
     ${sweat}
     ${helmetSvg}
   </g>`;
@@ -799,10 +823,14 @@ function updatePlayBtn() {
   b.classList.toggle('playing', isPlaying);
 }
 
-/* ---------- 语音 ---------- */
+/* ---------- TTS：系统 + 在线兜底 ---------- */
+function hasSystemTTS() {
+  return 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance !== 'undefined';
+}
+
 function ensureVoices() {
   return new Promise(resolve => {
-    if (!('speechSynthesis' in window)) return resolve([]);
+    if (!hasSystemTTS()) return resolve([]);
     const voices = speechSynthesis.getVoices();
     if (voices.length) return resolve(voices);
 
@@ -819,13 +847,13 @@ function ensureVoices() {
 }
 
 function getZhVoices() {
-  if (!('speechSynthesis' in window)) return [];
+  if (!hasSystemTTS()) return [];
   return speechSynthesis.getVoices().filter(v =>
     /^zh/i.test(v.lang) || /chinese|中文|普通话/i.test(v.name)
   );
 }
 
-function pickVoice() {
+function pickSystemVoice() {
   const list = getZhVoices();
   if (state.voiceName) {
     const found = list.find(v => v.name === state.voiceName);
@@ -840,42 +868,98 @@ function pickVoice() {
 function stopPlayback() {
   isPlaying = false;
   speakToken++;
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (hasSystemTTS()) {
+    try { speechSynthesis.cancel(); } catch (e) {}
+  }
+  if (currentAudio) {
+    try { currentAudio.pause(); } catch (e) {}
+    currentAudio = null;
+  }
   currentUtter = null;
   updatePlayBtn();
 }
 
-function speakCurrent(autoNext = true) {
-  if (!('speechSynthesis' in window)) return;
-  const pageText = state.story[state.page]?.text || '';
-  if (!pageText) { stopPlayback(); return; }
+function speakOnline(text, token) {
+  const encoded = encodeURIComponent(text);
+  // 有道 TTS：稳定、支持中文普通话、返回 mp3
+  const url = `https://tts.youdao.com/fanyivoice?le=zh&keyfrom=speaker-target&word=${encoded}&type=1&speed=${Math.round(state.rate * 100) / 100}`;
 
-  speechSynthesis.cancel();
-  const token = ++speakToken;
+  const audio = new Audio();
+  audio.preload = 'auto';
+  audio.src = url;
+  currentAudio = audio;
 
+  let settled = false;
+  const fail = () => {
+    if (settled || token !== speakToken) return;
+    settled = true;
+    onlineFailed = true;
+    isPlaying = false;
+    updatePlayBtn();
+    toast('在线语音不可用：请换系统浏览器打开，或检查网络');
+  };
+
+  audio.onended = () => {
+    if (token !== speakToken) return;
+    settled = true;
+    currentAudio = null;
+    if (isPlaying && state.autoPlay && state.page < state.story.length - 1) {
+      state.page++;
+      render();
+      speakCurrent(true);
+    } else {
+      isPlaying = false;
+      updatePlayBtn();
+    }
+  };
+
+  audio.onerror = fail;
+
+  audio.play().catch(() => {
+    // 某些浏览器需要用户手势；播放按钮本身就是手势，但内置 WebView 可能仍拒绝
+    fail();
+  });
+
+  // 超时保护
+  setTimeout(() => {
+    if (token !== speakToken) return;
+    if (settled) return;
+    if (audio.paused || audio.readyState === 0) {
+      fail();
+    }
+  }, 3500);
+}
+
+function speakSystem(text, token) {
   const zh = getZhVoices();
   if (!zh.length && !noZhWarned) {
     noZhWarned = true;
-    toast('未检测到中文语音：请到系统设置下载中文语音包，或换 Chrome/Edge');
+    toast('未检测到中文语音：请安装中文语音包，或切换到在线语音');
   }
 
-  setTimeout(() => {
-    if (token !== speakToken) return;
-
-    const u = new SpeechSynthesisUtterance(pageText);
+  return new Promise(resolve => {
+    const u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-CN';
-    const v = pickVoice();
+    const v = pickSystemVoice();
     if (v) u.voice = v;
     u.rate = state.rate;
     u.pitch = state.role === 'firm' ? 0.95 : 1.06;
 
     let started = false;
+    let finished = false;
+
+    const finish = ok => {
+      if (finished) return;
+      finished = true;
+      currentUtter = null;
+      resolve(ok);
+    };
 
     u.onstart = () => { started = true; };
 
     u.onend = () => {
-      if (token !== speakToken) return;
-      currentUtter = null;
+      if (token !== speakToken) return finish(true);
+      finish(true);
       if (isPlaying && state.autoPlay && state.page < state.story.length - 1) {
         state.page++;
         render();
@@ -889,61 +973,123 @@ function speakCurrent(autoNext = true) {
     u.onerror = e => {
       if (token !== speakToken) return;
       if (e.error === 'interrupted' || e.error === 'canceled') return;
-      isPlaying = false;
-      updatePlayBtn();
-      toast('语音播放失败：' + (e.error || '未知错误') + '。请安装中文语音包或换浏览器');
+      finish(false);
     };
 
     currentUtter = u;
     try {
       speechSynthesis.speak(u);
     } catch (err) {
-      isPlaying = false;
-      updatePlayBtn();
-      toast('语音启动失败：' + err.message);
-      return;
+      return finish(false);
     }
 
     setTimeout(() => {
       if (token !== speakToken) return;
       if (speechSynthesis.paused) speechSynthesis.resume();
-      if (!started && !speechSynthesis.speaking && !speechSynthesis.pending && isPlaying) {
-        toast('未检测到语音播放：请安装中文语音包，或换 Chrome/Edge/Safari');
+      if (!started && !speechSynthesis.speaking && !speechSynthesis.pending) {
+        finish(false);
       }
-    }, 1500);
-  }, 40);
+    }, 1800);
+  });
+}
+
+async function speakCurrent(autoNext = true) {
+  const text = state.story[state.page]?.text || '';
+  if (!text) { stopPlayback(); return; }
+
+  if (hasSystemTTS()) {
+    try { speechSynthesis.cancel(); } catch (e) {}
+  }
+  if (currentAudio) {
+    try { currentAudio.pause(); } catch (e) {}
+    currentAudio = null;
+  }
+
+  const token = ++speakToken;
+
+  if (state.engine === 'online') {
+    speakOnline(text, token);
+    return;
+  }
+
+  if (state.engine === 'system') {
+    if (!hasSystemTTS()) {
+      toast('当前浏览器不支持系统语音，请切换到“自动”或“在线语音”');
+      isPlaying = false;
+      updatePlayBtn();
+      return;
+    }
+    const ok = await speakSystem(text, token);
+    if (!ok && token === speakToken) {
+      isPlaying = false;
+      updatePlayBtn();
+      toast('系统语音不可用，请在设置里切换“在线语音”');
+    }
+    return;
+  }
+
+  // auto：优先系统，失败则在线
+  if (hasSystemTTS()) {
+    const ok = await speakSystem(text, token);
+    if (ok || token !== speakToken) return;
+  }
+  speakOnline(text, token);
 }
 
 function togglePlay() {
   if (isPlaying) { stopPlayback(); return; }
-  if (!('speechSynthesis' in window)) {
-    toast('当前浏览器不支持语音朗读，请换用 Chrome / Edge / Safari');
-    return;
-  }
+
   isPlaying = true;
   noZhWarned = false;
   updatePlayBtn();
-  ensureVoices().then(() => {
-    if (isPlaying) speakCurrent(true);
-  });
+
+  if (state.engine === 'auto' && !hasSystemTTS()) {
+    // 直接在点击手势里启动在线语音，避免异步后失去手势
+    const token = ++speakToken;
+    speakOnline(state.story[state.page].text, token);
+    return;
+  }
+
+  if (state.engine === 'auto' && hasSystemTTS()) {
+    ensureVoices().then(() => {
+      if (isPlaying) speakCurrent(true);
+    });
+    return;
+  }
+
+  if (state.engine === 'system') {
+    ensureVoices().then(() => {
+      if (isPlaying) speakCurrent(true);
+    });
+    return;
+  }
+
+  speakCurrent(true);
 }
 
 function testVoice() {
-  if (!('speechSynthesis' in window)) {
-    toast('当前浏览器不支持语音朗读');
+  const text = '你好，我是小兔子。我们一起读绘本吧。';
+  if (state.engine === 'online' || (state.engine === 'auto' && !hasSystemTTS())) {
+    stopPlayback();
+    const token = ++speakToken;
+    speakOnline(text, token);
+    toast('正在用在线语音测试…');
+    return;
+  }
+  if (!hasSystemTTS()) {
+    toast('当前浏览器不支持系统语音，请切换“在线语音”');
     return;
   }
   stopPlayback();
   ensureVoices().then(() => {
-    const u = new SpeechSynthesisUtterance('你好，我是小兔子。我们一起读绘本吧。');
+    const u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-CN';
-    const v = pickVoice();
+    const v = pickSystemVoice();
     if (v) u.voice = v;
     u.rate = state.rate;
     u.onerror = e => toast('测试失败：' + (e.error || '未知错误'));
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
-    toast('正在测试语音…');
+    try { speechSynthesis.speak(u); } catch (err) { toast('系统语音启动失败'); }
+    toast('正在测试系统语音…');
   });
 }
 
@@ -1024,7 +1170,6 @@ function renderRoleSheet() {
   });
 }
 
-/* ---------- 音色设置 ---------- */
 function updateVoiceSelect() {
   const sel = $('#voiceSelect');
   if (!sel) return;
@@ -1033,7 +1178,7 @@ function updateVoiceSelect() {
   if (!list.length) {
     const o = document.createElement('option');
     o.value = '';
-    o.textContent = '未检测到中文语音（请安装系统语音包）';
+    o.textContent = hasSystemTTS() ? '未检测到中文语音' : '当前浏览器不支持系统语音';
     sel.appendChild(o);
     return;
   }
@@ -1046,29 +1191,36 @@ function updateVoiceSelect() {
   if (state.voiceName && list.some(v => v.name === state.voiceName)) {
     sel.value = state.voiceName;
   } else {
-    const best = pickVoice();
+    const best = pickSystemVoice();
     if (best) sel.value = best.name;
   }
+}
+
+function renderEngineSeg() {
+  $$('#ttsEngineSeg button').forEach(b => {
+    b.classList.toggle('on', b.dataset.engine === state.engine);
+  });
 }
 
 /* ---------- 持久化 ---------- */
 function savePrefs() {
   try {
-    localStorage.setItem('bunny-prefs-v2', JSON.stringify({
+    localStorage.setItem('bunny-prefs-v3', JSON.stringify({
       ageGroup: state.ageGroup,
       topic: state.topic,
       role: state.role,
       night: state.night,
       rate: state.rate,
       voiceName: state.voiceName,
-      autoPlay: state.autoPlay
+      autoPlay: state.autoPlay,
+      engine: state.engine
     }));
   } catch (e) {}
 }
 
 function loadPrefs() {
   try {
-    const raw = localStorage.getItem('bunny-prefs-v2');
+    const raw = localStorage.getItem('bunny-prefs-v3');
     if (!raw) return;
     const p = JSON.parse(raw);
     if (p.ageGroup && AGE_GROUPS[p.ageGroup]) state.ageGroup = p.ageGroup;
@@ -1078,6 +1230,7 @@ function loadPrefs() {
     if (typeof p.rate === 'number' && p.rate >= 0.6 && p.rate <= 1.4) state.rate = p.rate;
     if (typeof p.voiceName === 'string') state.voiceName = p.voiceName;
     if (typeof p.autoPlay === 'boolean') state.autoPlay = p.autoPlay;
+    if (['auto', 'system', 'online'].includes(p.engine)) state.engine = p.engine;
   } catch (e) {}
 }
 
@@ -1088,7 +1241,7 @@ function toast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
 /* ---------- AI 随机故事（可选） ---------- */
@@ -1137,29 +1290,17 @@ async function tryAI() {
   }
 }
 
-/* ---------- 事件绑定 ---------- */
-$('#btnScene').onclick = () => {
-  renderSceneSheet();
-  openSheet('#sceneSheet');
-};
-
-$('#btnRole').onclick = () => {
-  renderRoleSheet();
-  openSheet('#roleSheet');
-};
-
-$('#btnDay').onclick = () => {
-  state.night = !state.night;
-  savePrefs();
-  render();
-};
-
+/* ---------- 事件 ---------- */
+$('#btnScene').onclick = () => { renderSceneSheet(); openSheet('#sceneSheet'); };
+$('#btnRole').onclick = () => { renderRoleSheet(); openSheet('#roleSheet'); };
+$('#btnDay').onclick = () => { state.night = !state.night; savePrefs(); render(); };
 $('#btnPlay').onclick = togglePlay;
 
 $('#btnSettings').onclick = () => {
   $('#rateRange').value = state.rate;
   $('#rateVal').textContent = state.rate.toFixed(2);
   $('#autoPlay').checked = state.autoPlay;
+  renderEngineSeg();
   updateVoiceSelect();
   openSheet('#settingsSheet');
 };
@@ -1194,10 +1335,21 @@ $('#voiceSelect').addEventListener('change', e => {
 });
 
 $('#refreshVoices').onclick = () => {
-  if ('speechSynthesis' in window) speechSynthesis.getVoices();
+  if (hasSystemTTS()) {
+    try { speechSynthesis.getVoices(); } catch (e) {}
+  }
   updateVoiceSelect();
   toast('已刷新音色列表');
 };
+
+$('#ttsEngineSeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-engine]');
+  if (!b) return;
+  stopPlayback();
+  state.engine = b.dataset.engine;
+  renderEngineSeg();
+  savePrefs();
+});
 
 $('#btnLocal').onclick = () => {
   stopPlayback();
@@ -1223,24 +1375,20 @@ $$('.sheet').forEach(sheet => {
   });
 });
 
-/* 触摸滑动翻页 */
-let touchX = null;
-let touchY = null;
+/* 触摸滑动 */
+let touchX = null, touchY = null;
 const card = $('#sceneCard');
-
 card.addEventListener('touchstart', e => {
   if (e.touches.length !== 1) return;
   touchX = e.touches[0].clientX;
   touchY = e.touches[0].clientY;
 }, { passive: true });
-
 card.addEventListener('touchend', e => {
   if (touchX === null) return;
   const t = e.changedTouches[0];
   const dx = t.clientX - touchX;
   const dy = t.clientY - touchY;
-  touchX = null;
-  touchY = null;
+  touchX = null; touchY = null;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
     go(dx < 0 ? 1 : -1);
   }
@@ -1263,8 +1411,13 @@ state.story = buildStory(state.ageGroup, state.topic, state.role === 'firm');
 render();
 updateVoiceSelect();
 
-if ('speechSynthesis' in window && speechSynthesis.addEventListener) {
-  speechSynthesis.addEventListener('voiceschanged', updateVoiceSelect);
+if (hasSystemTTS()) {
+  try {
+    speechSynthesis.getVoices();
+    if (speechSynthesis.addEventListener) {
+      speechSynthesis.addEventListener('voiceschanged', updateVoiceSelect);
+    }
+  } catch (e) {}
 }
 </script>
 </body>

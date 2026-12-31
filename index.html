@@ -43,6 +43,17 @@
   .stat.accent .num { color: var(--accent); }
   .stat.green .num { color: var(--go); }
 
+  /* ---------- 最新快捷入口 ---------- */
+  .quick-latest { margin: 0 0 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .quick-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 999px;
+    background: #eff6ff; border: 1px solid #bfdbfe;
+    color: #1d4ed8; font-size: 13px; font-weight: 600;
+    text-decoration: none;
+  }
+  .quick-link:hover { background: #dbeafe; }
+
   /* ---------- 工具栏 ---------- */
   .toolbar {
     display: flex; gap: 10px; margin: 18px 0 16px; flex-wrap: wrap;
@@ -73,6 +84,7 @@
     transition: box-shadow 0.2s, border-color 0.2s;
   }
   .card:hover { box-shadow: 0 6px 22px rgba(15,23,42,0.07); border-color: #d1d5db; }
+  .card.latest { border-color: #93c5fd; box-shadow: 0 0 0 1px #93c5fd; }
 
   /* 左栏 */
   .card-left { padding: 16px 20px; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
@@ -86,6 +98,7 @@
     color: var(--text-2); font-variant-numeric: tabular-nums;
   }
   .chip.ym { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; font-weight: 600; }
+  .chip.latest { background: #dcfce7; border-color: #86efac; color: #166534; font-weight: 700; }
   .chip.size { color: var(--muted); }
 
   .title { font-size: 18px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.2px; }
@@ -97,9 +110,11 @@
     content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 28px;
     background: linear-gradient(transparent, var(--card));
   }
+  .excerpt.missing { color: #b45309; font-style: italic; }
   .md-origin { margin-top: 8px; font-size: 12px; color: var(--faint); }
   .md-origin a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
   .md-origin a:hover { color: var(--accent); }
+  .missing-text { color: #b45309; }
 
   /* 中栏 */
   .card-mid {
@@ -115,6 +130,9 @@
     transition: background 0.2s;
   }
   .btn-mid:hover { background: var(--accent-2); }
+  .btn-mid.disabled {
+    background: #e5e7eb; color: #6b7280; cursor: default; pointer-events: none;
+  }
   .file-hint {
     text-align: center; font-size: 11px; color: var(--faint);
     font-family: ui-monospace, Menlo, monospace; word-break: break-all;
@@ -142,6 +160,11 @@
   .btn-go .arrow { font-size: 18px; }
   .btn-go .btn-title { font-size: 12.5px; font-weight: 700; }
   .btn-go .label { font-size: 10px; opacity: 0.85; font-weight: 400; word-break: break-all; }
+  .btn-go.disabled {
+    background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+    color: #fff; box-shadow: none; cursor: default; pointer-events: none;
+  }
+  .btn-go.disabled .label { opacity: 0.9; }
 
   /* 空状态 */
   .empty { text-align: center; color: var(--muted); padding: 70px 0; font-size: 15px; }
@@ -157,6 +180,7 @@
   @media (max-width: 860px) {
     .card { grid-template-columns: 1fr; min-height: auto; }
     .card-mid, .card-right { border-left: none; border-top: 1px solid var(--border); }
+    .card-right { padding: 10px 14px; }
     .btn-go { aspect-ratio: auto; padding: 14px; flex-direction: row; gap: 8px; }
     .btn-go .arrow { font-size: 16px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
@@ -175,8 +199,11 @@
       <div class="stat accent"><div class="num" id="stat-count">—</div><div class="lbl">已收录月份</div></div>
       <div class="stat"><div class="num" id="stat-latest">—</div><div class="lbl">最新一期</div></div>
       <div class="stat"><div class="num" id="stat-range">—</div><div class="lbl">时间范围</div></div>
-      <div class="stat green"><div class="num" id="stat-pages">—</div><div class="lbl">独立页面</div></div>
+      <div class="stat green"><div class="num" id="stat-pages">—</div><div class="lbl">可用独立页面</div></div>
     </div>
+
+    <!-- 最新快捷入口 -->
+    <div class="quick-latest" id="quick-latest"></div>
 
     <div class="toolbar">
       <input id="search" type="search" placeholder="搜索标题、期号或内容，例如 202612 / 比特币">
@@ -198,13 +225,36 @@
 const listEl = document.getElementById('list');
 const searchEl = document.getElementById('search');
 const sortEl = document.getElementById('sort');
+const quickEl = document.getElementById('quick-latest');
 let allPages = [];
 
 /* ---------- 工具 ---------- */
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
 function fetchText(url) {
   return fetch(url, { cache: 'no-store' })
-    .then(r => r.ok ? r.text().then(text => ({ ok: true, text })) : { ok: false })
-    .catch(() => ({ ok: false }));
+    .then(r => r.ok ? r.text().then(text => ({ ok: true, text })) : { ok: false, text: '' })
+    .catch(() => ({ ok: false, text: '' }));
+}
+
+/* 探测资源是否存在：优先 HEAD，405/501 时退回 GET */
+async function probe(url) {
+  if (!url) return false;
+  try {
+    const r = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+    if (r.ok) return true;
+    if (r.status === 405 || r.status === 501) {
+      const r2 = await fetch(url, { cache: 'no-store' });
+      return r2.ok;
+    }
+    return false;
+  } catch (e) {
+    return false;
+  }
 }
 
 function extractTitle(text) {
@@ -234,7 +284,6 @@ function formatBytes(n) {
 }
 
 function formatYearMonth(id) {
-  // "202612" -> "2026年12月"
   const y = id.slice(0, 4);
   const m = parseInt(id.slice(4), 10);
   return y + '年' + m + '月';
@@ -252,12 +301,30 @@ function updateStats(pages) {
     document.getElementById('stat-range').textContent =
       formatYearMonth(earliest.id) + ' – ' + formatYearMonth(latest.id).replace(/^\d{4}年/, '');
     document.getElementById('stat-pages').textContent =
-      pages.filter(p => p.pExists !== false).length;
+      pages.filter(p => p.pOk).length;
   } else {
     document.getElementById('stat-latest').textContent = '—';
     document.getElementById('stat-range').textContent = '—';
     document.getElementById('stat-pages').textContent = '—';
   }
+}
+
+/* ---------- 最新快捷入口 ---------- */
+function renderQuickLatest(pages) {
+  if (!pages.length) { quickEl.innerHTML = ''; return; }
+  const sorted = [...pages].sort((a, b) => b.id.localeCompare(a.id));
+  const latest = sorted[0];
+  let html = '';
+  if (latest.htmlOk) {
+    html += '<a class="quick-link" href="' + escapeHtml(latest.htmlUrl) +
+            '" target="_blank" rel="noopener">最新一期：' + escapeHtml(latest.title) +
+            ' · 打开渲染版 ↗</a>';
+  }
+  if (latest.pUrl && latest.pOk) {
+    html += '<a class="quick-link" href="' + escapeHtml(latest.pUrl) +
+            '" target="_blank" rel="noopener">' + escapeHtml(latest.pTitle) + ' ↗</a>';
+  }
+  quickEl.innerHTML = html;
 }
 
 /* ---------- 渲染 ---------- */
@@ -268,9 +335,13 @@ function render(pages) {
     return;
   }
 
+  const latestId = allPages.length
+    ? [...allPages].sort((a, b) => b.id.localeCompare(a.id))[0].id
+    : null;
+
   pages.forEach(p => {
     const card = document.createElement('div');
-    card.className = 'card';
+    card.className = 'card' + (p.id === latestId ? ' latest' : '');
 
     /* ===== 左栏 ===== */
     const left = document.createElement('div');
@@ -279,15 +350,27 @@ function render(pages) {
     const meta = document.createElement('div');
     meta.className = 'meta';
 
+    if (p.id === latestId) {
+      const lc = document.createElement('span');
+      lc.className = 'chip latest';
+      lc.textContent = '最新';
+      meta.appendChild(lc);
+    }
+
     const ymChip = document.createElement('span');
     ymChip.className = 'chip ym';
     ymChip.textContent = formatYearMonth(p.id);
+    meta.appendChild(ymChip);
 
     const sizeChip = document.createElement('span');
     sizeChip.className = 'chip size';
-    sizeChip.textContent = 'md ' + formatBytes(p.mdSize);
-
-    meta.append(ymChip, sizeChip);
+    if (p.mdOk) {
+      sizeChip.textContent = 'md ' + formatBytes(p.mdSize);
+    } else {
+      sizeChip.textContent = 'md 缺失';
+      sizeChip.style.color = '#b45309';
+    }
+    meta.appendChild(sizeChip);
 
     const title = document.createElement('h2');
     title.className = 'title';
@@ -295,12 +378,28 @@ function render(pages) {
 
     const excerpt = document.createElement('div');
     excerpt.className = 'excerpt';
-    const ex = extractExcerpt(p.mdText);
-    excerpt.textContent = ex.slice(0, 420) + (ex.length > 420 ? '…' : '');
+    if (!p.mdOk) {
+      excerpt.textContent = '（未找到 md 文件：' + p.mdUrl + '）';
+      excerpt.classList.add('missing');
+    } else {
+      const ex = extractExcerpt(p.mdText);
+      if (!ex) {
+        excerpt.textContent = '（md 内容为空）';
+        excerpt.classList.add('missing');
+      } else {
+        excerpt.textContent = ex.slice(0, 420) + (ex.length > 420 ? '…' : '');
+      }
+    }
 
     const mdOrigin = document.createElement('div');
     mdOrigin.className = 'md-origin';
-    mdOrigin.innerHTML = 'md 原文：<a href="' + p.mdUrl + '" target="_blank">' + p.mdUrl + '</a>';
+    if (p.mdOk) {
+      mdOrigin.innerHTML = 'md 原文：<a href="' + escapeHtml(p.mdUrl) +
+        '" target="_blank" rel="noopener">' + escapeHtml(p.mdUrl) + '</a>';
+    } else {
+      mdOrigin.innerHTML = 'md 原文：<span class="missing-text">' +
+        escapeHtml(p.mdUrl) + '（未找到）</span>';
+    }
 
     left.append(meta, title, excerpt, mdOrigin);
 
@@ -308,9 +407,15 @@ function render(pages) {
     const mid = document.createElement('div');
     mid.className = 'card-mid';
     const aMid = document.createElement('a');
-    aMid.className = 'btn-mid';
-    aMid.href = p.htmlUrl;
-    aMid.textContent = '打开渲染版 ↗';
+    if (p.htmlOk) {
+      aMid.className = 'btn-mid';
+      aMid.href = p.htmlUrl;
+      aMid.textContent = '打开渲染版 ↗';
+    } else {
+      aMid.className = 'btn-mid disabled';
+      aMid.textContent = '渲染版未找到';
+      aMid.title = p.htmlUrl;
+    }
     const hint = document.createElement('div');
     hint.className = 'file-hint';
     hint.textContent = p.htmlUrl;
@@ -319,14 +424,32 @@ function render(pages) {
     /* ===== 右栏 ===== */
     const right = document.createElement('div');
     right.className = 'card-right';
-    const aGo = document.createElement('a');
-    aGo.className = 'btn-go';
-    aGo.href = p.pUrl;
-    aGo.innerHTML =
-      '<span class="arrow">↗</span>' +
-      '<span class="btn-title">' + p.pTitle + '</span>' +
-      '<span class="label">' + p.pUrl + '</span>';
-    right.appendChild(aGo);
+    if (p.pUrl && p.pOk) {
+      const aGo = document.createElement('a');
+      aGo.className = 'btn-go';
+      aGo.href = p.pUrl;
+      aGo.innerHTML =
+        '<span class="arrow">↗</span>' +
+        '<span class="btn-title">' + escapeHtml(p.pTitle) + '</span>' +
+        '<span class="label">' + escapeHtml(p.pUrl) + '</span>';
+      right.appendChild(aGo);
+    } else if (p.pUrl) {
+      const ph = document.createElement('div');
+      ph.className = 'btn-go disabled';
+      ph.innerHTML =
+        '<span class="arrow">—</span>' +
+        '<span class="btn-title">' + escapeHtml(p.pTitle) + '</span>' +
+        '<span class="label">链接不可用：' + escapeHtml(p.pUrl) + '</span>';
+      right.appendChild(ph);
+    } else {
+      const ph = document.createElement('div');
+      ph.className = 'btn-go disabled';
+      ph.innerHTML =
+        '<span class="arrow">—</span>' +
+        '<span class="btn-title">暂无独立页面</span>' +
+        '<span class="label">只提供渲染版</span>';
+      right.appendChild(ph);
+    }
 
     card.append(left, mid, right);
     listEl.appendChild(card);
@@ -366,33 +489,49 @@ async function boot() {
 
     const results = await Promise.all(pages.map(async p => {
       const mdUrl = p.md || (p.id + '.md');
-      const mdR = await fetchText(mdUrl);
-      if (!mdR.ok) return null;
+      const htmlUrl = p.html || (p.id + '.html');
+      const pUrl = p.p || '';
 
+      const [mdR, pOk, htmlOk] = await Promise.all([
+        fetchText(mdUrl),
+        pUrl ? probe(pUrl) : Promise.resolve(false),
+        probe(htmlUrl)
+      ]);
+
+      const mdText = mdR.ok ? mdR.text : '';
       return {
         id: p.id,
-        title: p.title || extractTitle(mdR.text) || p.id,
-        mdText: mdR.text,
-        mdSize: new Blob([mdR.text]).size,
-        mdUrl: mdUrl,
-        htmlUrl: p.html || (p.id + '.html'),
-        pUrl: p.p || (p.id + 'p.html'),
+        title: p.title || extractTitle(mdText) || p.id,
+        mdText,
+        mdSize: mdR.ok ? new Blob([mdText]).size : 0,
+        mdUrl,
+        mdOk: mdR.ok,
+        htmlUrl,
+        htmlOk,
+        pUrl,
+        pOk,
         pTitle: p.pTitle || '开启新页面'
       };
     }));
 
-    allPages = results.filter(Boolean);
+    allPages = results;
     updateStats(allPages);
+    renderQuickLatest(allPages);
     applyFilterSort();
 
     document.getElementById('build-time').textContent =
       '页面加载于 ' + new Date().toLocaleString('zh-CN');
   } catch (e) {
-    listEl.innerHTML = '<div class="empty">manifest.json 加载失败：' + String(e) + '</div>';
+    listEl.innerHTML = '<div class="empty">manifest.json 加载失败：' + escapeHtml(String(e)) + '</div>';
   }
 }
 
-searchEl.addEventListener('input', applyFilterSort);
+/* 搜索防抖 */
+let searchTimer;
+searchEl.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(applyFilterSort, 180);
+});
 sortEl.addEventListener('change', applyFilterSort);
 
 boot();

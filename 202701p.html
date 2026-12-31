@@ -32,10 +32,10 @@ button.on{background:#f28fa1;color:#fff}
 button:disabled{opacity:.45}
 </style>
 </head>
-<body>
+<body onload="window.onerror=function(msg,src,line){var d=document.getElementById('diag');if(d){d.style.display='block';d.textContent='⚠️ 脚本错误：'+msg+'（第 '+line+' 行）'}};const $=x=>document.getElementById(x),topics={刷牙:['拿牙刷','挤一点牙膏','轻刷两分钟','吐掉泡泡','早晚都刷牙','一，牙膏挤一点；二，轻刷两分钟；三，泡泡吐干净。'],洗脸:['拿小毛巾','用温水打湿','轻擦额头和脸颊','擦擦下巴','把毛巾晾好','一，湿毛巾；二，轻擦脸；三，把毛巾晾好。'],洗澡:['拿睡衣和浴巾','请大人试水温','轻洗手脚和身体','请大人帮忙冲净泡泡','擦干再穿睡衣','一，大人试水温；二，轻洗再冲净；三，擦干穿睡衣。']};const titles=['小兔子学','准备好啦','轻轻做一做','快完成啦','笑一个吧','三步小口诀'];let i=0,firm=false,night=false,human=false,player,recorder,chunks=[];const recordings=new Map(),EMBEDDED_RECORDINGS={};const slotKey=(p=i,f=firm)=>(f?'firm':'soft')+':'+$('topic').value+':'+$('age').selectedIndex+':'+p;const key=(p=i,f=firm)=>JSON.stringify([p,f,current(p,f).text]);const audioFor=()=>EMBEDDED_RECORDINGS[slotKey()]||recordings.get(key())||null;function current(p=i,f=firm){let t=$('topic').value,a=$('age').selectedIndex,k=f?'团团':'糯米',parent=f?'爸爸':'妈妈',action=topics[t][p];let entries=[k+'，我们一起'+action+'。',k+'想学'+t+'。'+parent+'说：“我们先'+action+'吧！”',k+'把'+t+'分成小步骤：'+action+'。你觉得怎样做更舒服？'];let text=p===5?(f?'爸爸放轻声音说：‘团团，我们一起念。’ ': '')+action:f?([k+'被爸爸催得缩了缩耳朵。','爸爸催道：“快一点！”'+k+'握紧了小手。','爸爸提高了声音，'+k+'停住了。急着催会让人更难开始。'][a]+' 爸爸放低声音：“对不起，我们先'+action+'。”'):entries[a];return {t,a,k,parent,text,title:p===0?titles[0]+t:p===5?t+titles[5]:titles[p]}}function svg(){let colors=firm?['#80bdd7','#a9d9a4']:['#efaa92','#f4b7cf'];return `<svg viewBox='0 0 400 185' role='img' aria-label='${current().parent}和${current().k}的插图'><defs><filter id='paper'><feTurbulence baseFrequency='.45' numOctaves='3' result='grain'/><feComposite in='grain' in2='SourceGraphic' operator='in' result='texture'/><feBlend in='SourceGraphic' in2='texture' mode='soft-light'/></filter></defs><ellipse cx='197' cy='164' rx='170' ry='19' fill='#829e7a' opacity='.22'/>${colors.map((c,n)=>`<g transform='translate(${n?260:125} ${n?53:8}) scale(${n?.76:1})'><g fill='${c}' filter='url(#paper)'><ellipse cx='0' cy='124' rx='46' ry='40'/><ellipse cx='-22' cy='37' rx='13' ry='34' transform='rotate(-12 -22 37)'/><ellipse cx='22' cy='37' rx='13' ry='34' transform='rotate(12 22 37)'/><ellipse cy='80' rx='45' ry='37'/></g><g fill='#523a42'><circle cx='-14' cy='77' r='3'/><circle cx='14' cy='77' r='3'/><path d='M-5 88 Q0 96 5 88Z'/></g><g fill='#e785a1' opacity='.6'><ellipse cx='-24' cy='89' rx='8' ry='4'/><ellipse cx='24' cy='89' rx='8' ry='4'/></g></g>`).join('')}<text x='177' y='157' font-size='26'>${i===5?'✦':{刷牙:'🪥',洗脸:'💧',洗澡:'🫧'}[current().t]}</text></svg>`}function stop(){window.speechSynthesis?.cancel();player?.pause();if(recorder?.state==='recording')recorder.stop()}function render(){let c=current(),hasRecording=!!audioFor();$('who').textContent=(firm?'天青蓝色兔子爸爸 · 浅绿色':'橙粉色兔子妈妈 · 粉色')+c.k;$('title').textContent=c.title;$('lines').textContent=c.text;$('lines').className='line';document.querySelector('.bunny').innerHTML=svg();$('page').textContent=(i+1)+' / 6';$('prev').disabled=i===0;$('next').disabled=i===5;$('soft').classList.toggle('on',!firm);$('firm').classList.toggle('on',firm);$('scene').classList.toggle('soft',!firm);$('scene').classList.toggle('firm',firm);$('voice').textContent=human?'🎙️ 真人录音版本':'🔊 默认语音';$('voice').classList.toggle('on',!human);$('recording-version').classList.toggle('on',human);$('recording-version').textContent=human?'🎙️ 已选录音版本':'🎙️ 录音版本';$('mic').textContent=recorder?.state==='recording'?'⏹ 停止录制':'⏺ 录制本段';$('note').textContent=human?(hasRecording?'当前段落已匹配真人录音，可点击播放。':'当前段落没有匹配的真人录音，可点击「录制本段」或「导入录音」。'):'使用设备普通话语音朗读；点击「录音版本」可切换为同文案的真人录音。'}function bg(){$('scene').classList.toggle('night',night);$('day').textContent=night?'黑夜':'白天';document.querySelector('.sun').textContent=night?'☾':'☀️'}function setVoiceMode(v){stop();human=v;render()}function setScene(v){stop();firm=v;render()}function toggleDay(){night=!night;bg()}function turn(step){stop();i=Math.max(0,Math.min(5,i+step));render()}function setRecording(p,f,file){const k=key(p,f);if(recordings.has(k))URL.revokeObjectURL(recordings.get(k));recordings.set(k,URL.createObjectURL(file))}function pageOf(name,fallback){const m=name.match(/(?:^|[^0-9])([1-6])(?=$|[^0-9])/);return m?Number(m[1])-1:99+fallback}function importAudio(e){const files=[...e.target.files];if(!files.length)return;stop();if(files.length===1){setRecording(i,firm,files[0])}else{files.map((f,idx)=>({f,idx})).sort((a,b)=>pageOf(a.f.name,a.idx)-pageOf(b.f.name,b.idx)).forEach(({f},n)=>setRecording(Math.min(5,n),firm,f))}e.target.value='';human=true;render();$('status').textContent='已导入 '+files.length+' 段真人录音（仅保存在当前页面，刷新后需重新导入）；点击「录音版本」后播放。'}function recordPage(){if(recorder?.state==='recording'){recorder.stop();return}if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){$('status').textContent='当前浏览器不支持麦克风录音，请使用「导入录音」。';return}navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{recorder=new MediaRecorder(stream);chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});setRecording(i,firm,blob);recorder=null;human=true;render();$('status').textContent='已录制本段真人语音（仅保存在当前页面），点击「▶ 播放」试听。'};recorder.start();render();$('status').textContent='正在录音，点击「⏹ 停止录制」完成。'}).catch(e=>{$('status').textContent='无法使用麦克风：'+e.message})}function playCurrent(){stop();if(human){const src=audioFor();if(!src)return render();player=new Audio(src);player.play().catch(()=>$('note').textContent='录音无法播放，请尝试 MP3 或 WAV。')}else if(window.speechSynthesis){let u=new SpeechSynthesisUtterance(current().text);u.lang='zh-CN';u.rate=firm?.95:.82;u.pitch=firm?.9:1.15;u.onerror=()=>{$('note').textContent='设备普通话语音暂不可用。'};speechSynthesis.speak(u)}}$('age').onchange=$('topic').onchange=()=>{stop();i=0;render()};window.render=render;window.setScene=setScene;window.toggleDay=toggleDay;window.setVoiceMode=setVoiceMode;window.turn=turn;window.importAudio=importAudio;window.recordPage=recordPage;window.playCurrent=playCurrent;render();bg();$('diag').style.display='none'">
 <main class=app>
 <h2>🐰 小兔子亲子绘本</h2>
-<p id=diag>⚠️ 交互脚本未加载：请用完整文件覆盖上传，不要粘贴到已有页面中。</p>
+<p id=diag>⚠️ 交互脚本未加载：请确认浏览器已启用 JavaScript，并用完整文件覆盖上传。</p>
 <div class=bar>
   <select id=age aria-label="年龄"><option>1–3 岁</option><option selected>3–6 岁</option><option>6–9 岁</option></select>
   <select id=topic aria-label="主题"><option>刷牙</option><option>洗脸</option><option>洗澡</option></select>
@@ -44,7 +44,7 @@ button:disabled{opacity:.45}
   <button id=day onclick="toggleDay()">白天</button>
   <button id=voice class=on onclick="setVoiceMode(!human)" title="默认语音与真人录音版本之间切换">🔊 默认语音</button>
   <button id=recording-version onclick="setVoiceMode(!human)" title="选择真人录音版本；基础文字不变，仅音色变化">🎙️ 录音版本</button>
-  <label title="导入真人录音；可一次多选 6 段，按页码或顺序自动对应"><input id=record type=file accept=audio/* multiple onchange="importAudio(event)">🎙️ 导入录音</label>
+  <label title="导入真人录音；可一次多选 6 段，按页码或顺序自动对应"><input id=record type=file accept=audio/* multiple hidden onchange="importAudio(event)">🎙️ 导入录音</label>
   <button id=mic onclick="recordPage()">⏺ 录制本段</button>
   <button id=play onclick="playCurrent()">▶ 播放</button>
 </div>
@@ -53,111 +53,5 @@ button:disabled{opacity:.45}
 <p class=muted id=note>普通话朗读使用设备语音；点击「录音版本」可切换为同文案的真人录音。</p>
 <p class=muted id=status role=status></p>
 </main>
-<script>
-window.onerror=function(msg,src,line){
-  var d=document.getElementById('diag');
-  if(d){d.style.display='block';d.textContent='⚠️ 脚本错误：'+msg+'（第 '+line+' 行）';}
-};
-const $=x=>document.getElementById(x), topics={
-  刷牙:['拿牙刷','挤一点牙膏','轻刷两分钟','吐掉泡泡','早晚都刷牙','一，牙膏挤一点；二，轻刷两分钟；三，泡泡吐干净。'],
-  洗脸:['拿小毛巾','用温水打湿','轻擦额头和脸颊','擦擦下巴','把毛巾晾好','一，湿毛巾；二，轻擦脸；三，把毛巾晾好。'],
-  洗澡:['拿睡衣和浴巾','请大人试水温','轻洗手脚和身体','请大人帮忙冲净泡泡','擦干再穿睡衣','一，大人试水温；二，轻洗再冲净；三，擦干穿睡衣。']
-};
-const titles=['小兔子学','准备好啦','轻轻做一做','快完成啦','笑一个吧','三步小口诀'];
-let i=0,firm=false,night=false,human=false,player,recorder,chunks=[];
-const recordings=new Map();
-
-// 若要把真人录音随单文件一起发布，把音频转成 data URI 后按 "场景:主题:年龄索引:页码" 填入：
-// "soft:刷牙:1:0": "data:audio/mpeg;base64,..."
-const EMBEDDED_RECORDINGS={};
-const slot=(p=i,f=firm)=>`${f?'firm':'soft'}:${$('topic').value}:${$('age').selectedIndex}:${p}`;
-const key=(p=i,f=firm)=>JSON.stringify([p,f,current(p,f).text]);
-const audioFor=()=>EMBEDDED_RECORDINGS[slot()]||recordings.get(key())||null;
-
-function current(p=i,f=firm){
-  let t=$('topic').value,a=$('age').selectedIndex,k=f?'团团':'糯米',parent=f?'爸爸':'妈妈',action=topics[t][p];
-  let entries=[k+'，我们一起'+action+'。',k+'想学'+t+'。'+parent+'说：“我们先'+action+'吧！”',k+'把'+t+'分成小步骤：'+action+'。你觉得怎样做更舒服？'];
-  let text=p===5?(f?"爸爸放轻声音说：‘团团，我们一起念。’ ":")+action:f?(
-    [k+'被爸爸催得缩了缩耳朵。','爸爸催道：“快一点！”'+k+'握紧了小手。','爸爸提高了声音，'+k+'停住了。急着催会让人更难开始。'][a]+' 爸爸放低声音：“对不起，我们先'+action+'。”'
-  ):entries[a];
-  return {t,a,k,parent,text,title:p===0?titles[0]+t:p===5?t+titles[5]:titles[p]};
-}
-function svg(){
-  let colors=firm?['#80bdd7','#a9d9a4']:['#efaa92','#f4b7cf'];
-  return `<svg viewBox="0 0 400 185" role="img" aria-label="${current().parent}和${current().k}的插图"><defs><filter id="paper"><feTurbulence baseFrequency=".45" numOctaves="3" result="grain"/><feComposite in="grain" in2="SourceGraphic" operator="in" result="texture"/><feBlend in="SourceGraphic" in2="texture" mode="soft-light"/></filter></defs><ellipse cx="197" cy="164" rx="170" ry="19" fill="#829e7a" opacity=".22"/>${colors.map((c,n)=>`<g transform="translate(${n?260:125} ${n?53:8}) scale(${n?.76:1})"><g fill="${c}" filter="url(#paper)"><ellipse cx="0" cy="124" rx="46" ry="40"/><ellipse cx="-22" cy="37" rx="13" ry="34" transform="rotate(-12 -22 37)"/><ellipse cx="22" cy="37" rx="13" ry="34" transform="rotate(12 22 37)"/><ellipse cy="80" rx="45" ry="37"/></g><g fill="#523a42"><circle cx="-14" cy="77" r="3"/><circle cx="14" cy="77" r="3"/><path d="M-5 88 Q0 96 5 88Z"/></g><g fill="#e785a1" opacity=".6"><ellipse cx="-24" cy="89" rx="8" ry="4"/><ellipse cx="24" cy="89" rx="8" ry="4"/></g></g>`).join('')}<text x="177" y="157" font-size="26">${i===5?'✦':{刷牙:'🪥',洗脸:'💧',洗澡:'🫧'}[current().t]}</text></svg>`;
-}
-function stop(){window.speechSynthesis?.cancel();player?.pause();if(recorder?.state==='recording')recorder.stop()}
-function render(){
-  let c=current(),hasRecording=!!audioFor();
-  $('who').textContent=(firm?'天青蓝色兔子爸爸 · 浅绿色':'橙粉色兔子妈妈 · 粉色')+c.k;
-  $('title').textContent=c.title;$('lines').textContent=c.text;$('lines').className='line';
-  document.querySelector('.bunny').innerHTML=svg();
-  $('page').textContent=(i+1)+' / 6';$('prev').disabled=i===0;$('next').disabled=i===5;
-  $('soft').classList.toggle('on',!firm);$('firm').classList.toggle('on',firm);
-  $('scene').classList.toggle('soft',!firm);$('scene').classList.toggle('firm',firm);
-  $('voice').textContent=human?'🎙️ 真人录音版本':'🔊 默认语音';
-  $('voice').classList.toggle('on',!human);
-  $('recording-version').classList.toggle('on',human);
-  $('recording-version').textContent=human?'🎙️ 已选录音版本':'🎙️ 录音版本';
-  $('mic').textContent=recorder?.state==='recording'?'⏹ 停止录制':'⏺ 录制本段';
-  $('note').textContent=human?(hasRecording?'当前段落已匹配真人录音，可点击播放。':'当前段落没有匹配的真人录音，可点击「录制本段」或「导入录音」。'):'使用设备普通话语音朗读；点击「录音版本」可切换为同文案的真人录音。';
-}
-function bg(){$('scene').classList.toggle('night',night);$('day').textContent=night?'黑夜':'白天';document.querySelector('.sun').textContent=night?'☾':'☀️'}
-function setVoiceMode(value){stop();human=value;render()}
-function setScene(value){stop();firm=value;render()}
-function toggleDay(){night=!night;bg()}
-function turn(step){stop();i=Math.max(0,Math.min(5,i+step));render()}
-function setRecording(p,f,file){
-  const k=key(p,f);
-  if(recordings.has(k))URL.revokeObjectURL(recordings.get(k));
-  recordings.set(k,URL.createObjectURL(file));
-}
-function pageOf(name,fallback){
-  const m=name.match(/(?:^|[^0-9])([1-6])(?=$|[^0-9])/);
-  return m?Number(m[1])-1:99+fallback;
-}
-function importAudio(e){
-  const files=[...e.target.files];if(!files.length)return;stop();
-  if(files.length===1){
-    setRecording(i,firm,files[0]);
-  }else{
-    files.map((f,idx)=>({f,idx})).sort((a,b)=>pageOf(a.f.name,a.idx)-pageOf(b.f.name,b.idx))
-      .forEach(({f},n)=>setRecording(Math.min(5,n),firm,f));
-  }
-  e.target.value='';human=true;render();
-  $('status').textContent=`已导入 ${files.length} 段真人录音（仅保存在当前页面，刷新后需重新导入）；点击「录音版本」后播放。`;
-}
-function recordPage(){
-  if(recorder?.state==='recording'){recorder.stop();return}
-  if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){$('status').textContent='当前浏览器不支持麦克风录音，请使用「导入录音」。';return}
-  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
-    recorder=new MediaRecorder(stream);chunks=[];
-    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-    recorder.onstop=()=>{
-      stream.getTracks().forEach(t=>t.stop());
-      const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
-      setRecording(i,firm,blob);
-      recorder=null;human=true;render();
-      $('status').textContent='已录制本段真人语音（仅保存在当前页面），点击「▶ 播放」试听。';
-    };
-    recorder.start();render();$('status').textContent='正在录音，点击「⏹ 停止录制」完成。';
-  }).catch(e=>{$('status').textContent='无法使用麦克风：'+e.message});
-}
-function playCurrent(){
-  stop();
-  if(human){
-    const src=audioFor();
-    if(!src)return render();
-    player=new Audio(src);player.play().catch(()=>$('note').textContent='录音无法播放，请尝试 MP3 或 WAV。');
-  }else if(window.speechSynthesis){
-    let u=new SpeechSynthesisUtterance(current().text);u.lang='zh-CN';
-    u.rate=firm?.95:.82;u.pitch=firm?.9:1.15;
-    u.onerror=()=>{$('note').textContent='设备普通话语音暂不可用。'};speechSynthesis.speak(u);
-  }
-}
-$('age').onchange=$('topic').onchange=()=>{stop();i=0;render()};
-render();bg();
-$('diag').style.display='none';
-</script>
 </body>
 </html>

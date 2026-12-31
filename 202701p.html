@@ -6,56 +6,58 @@
 <title>小兔子亲子绘本</title>
 <style>
 :root{font-family:system-ui;color:#49364a;background:#fff7f3}
+*{box-sizing:border-box}
 body{margin:0}
-.app{max-width:760px;margin:auto;padding:16px}
+.app{max-width:760px;margin:auto;padding:12px 14px 20px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:#fff7f3;padding:8px 0;z-index:2}
-button,select{border:0;border-radius:999px;padding:10px 13px;background:#fff;box-shadow:0 2px 10px #d8a9b555;font-size:15px;cursor:pointer}
+button,select{border:0;border-radius:999px;padding:9px 12px;background:#fff;box-shadow:0 2px 10px #d8a9b555;font-size:14px;cursor:pointer}
 button.on{background:#f28fa1;color:#fff}
 #recording-version{border:2px solid #b6cfe2;background:#fff;color:#416b8a;box-shadow:0 2px 10px #8fb8d455}
 #recording-version.on{background:#7ba7c9;color:#fff}
-.scene{border-radius:28px;padding:30px 20px;min-height:470px;box-shadow:0 8px 25px #956b6b33;position:relative;overflow:hidden}
+.bar label{cursor:pointer;background:#fff;border-radius:24px;padding:9px 12px;box-shadow:0 2px 10px #d8a9b555;font-size:14px}
+.scene{border-radius:24px;padding:14px 16px;min-height:0;box-shadow:0 8px 25px #956b6b33;position:relative;overflow:hidden}
 .scene.soft{background:linear-gradient(#ffe3ea 0 45%,#f7e3c6 45%)}
 .scene.firm{background:linear-gradient(#aee0f5 0 45%,#cde8b2 45%)}
 .scene.night{color:#fff}
 .scene.night.soft{background:linear-gradient(#59436b 0 45%,#9b7d8e 45%)}
 .scene.night.firm{background:linear-gradient(#46558d 0 45%,#8297bd 45%)}
-.sun{font-size:70px;text-align:center}
-.bunny{font-size:94px;text-align:center;margin:10px}
-.tag{display:inline-block;background:#ffffffbb;border-radius:12px;padding:6px 10px}
-.scene h1{font-size:28px;margin:14px 0}
-.line{font-size:21px;line-height:1.7;background:#fff9;border-radius:16px;padding:10px;margin:8px 0}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
-.muted{font-size:13px;opacity:.75}
-.bar label{cursor:pointer;background:white;border-radius:24px;padding:10px}
-.bunny svg{width:min(100%,430px);height:185px;display:block;margin:auto}
-.sun{font-size:42px;text-align:right}
-.scene{min-height:380px}
-.night .line,.night .tag{color:#352d46}
-.bar select{min-width:95px}
+.sun{font-size:38px;text-align:right;line-height:1}
+.bunny svg{width:min(100%,400px);height:auto;max-height:185px;display:block;margin:4px auto}
+.tag{display:inline-block;background:#ffffffcc;border-radius:12px;padding:5px 10px;font-size:14px}
+.scene h1{font-size:24px;margin:10px 0 6px}
+.line{font-size:19px;line-height:1.65;background:#fff9;border-radius:14px;padding:10px 12px;margin:8px 0 4px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.muted{font-size:13px;opacity:.8;line-height:1.5}
+#diag{color:#b00020;background:#ffe8ec;border-radius:10px;padding:8px 10px;font-size:13px}
 button:disabled{opacity:.45}
 </style>
 </head>
 <body>
 <main class=app>
 <h2>🐰 小兔子亲子绘本</h2>
+<p id=diag>⚠️ 交互脚本未加载：请用完整文件覆盖上传，不要粘贴到已有页面中。</p>
 <div class=bar>
   <select id=age aria-label="年龄"><option>1–3 岁</option><option selected>3–6 岁</option><option>6–9 岁</option></select>
   <select id=topic aria-label="主题"><option>刷牙</option><option>洗脸</option><option>洗澡</option></select>
-  <button id=soft class=on title="场景1：橙粉色兔子妈妈辅导粉色小兔糯米（轻柔版）">轻柔版 · 妈妈糯米</button>
-  <button id=firm title="场景2：天青蓝色兔子爸爸辅导浅绿色小兔团团（急躁反例版，含道歉与修复）">反例版 · 爸爸团团</button>
-  <button id=day>白天</button>
-  <button id=voice class=on title="在默认语音与真人录音版本之间切换">🔊 默认语音</button>
-  <button id=recording-version title="选择真人录音版本；基础文字不变，仅音色变化">🎙️ 录音版本</button>
-  <label title="导入真人录音；可一次多选 6 段，按页码或顺序自动对应"><input id=record type=file accept=audio/* multiple hidden>🎙️ 导入录音</label>
-  <button id=mic title="用麦克风录制当前段落的真人语音">⏺ 录制本段</button>
-  <button id=play>▶ 播放</button>
+  <button id=soft class=on onclick="setScene(false)" title="场景1：橙粉色兔子妈妈辅导粉色小兔糯米（轻柔版）">轻柔版 · 妈妈糯米</button>
+  <button id=firm onclick="setScene(true)" title="场景2：天青蓝色兔子爸爸辅导浅绿色小兔团团（急躁反例版，含道歉与修复）">反例版 · 爸爸团团</button>
+  <button id=day onclick="toggleDay()">白天</button>
+  <button id=voice class=on onclick="setVoiceMode(!human)" title="默认语音与真人录音版本之间切换">🔊 默认语音</button>
+  <button id=recording-version onclick="setVoiceMode(!human)" title="选择真人录音版本；基础文字不变，仅音色变化">🎙️ 录音版本</button>
+  <label title="导入真人录音；可一次多选 6 段，按页码或顺序自动对应"><input id=record type=file accept=audio/* multiple onchange="importAudio(event)">🎙️ 导入录音</label>
+  <button id=mic onclick="recordPage()">⏺ 录制本段</button>
+  <button id=play onclick="playCurrent()">▶ 播放</button>
 </div>
-<section id=scene class="scene soft"><div class=sun>☀️</div><div class=bunny></div><span class=tag id=who>橙粉色兔子妈妈 · 粉色糯米</span><h1 id=title>小兔子学刷牙</h1><div id=lines></div></section>
-<div class=foot><button id=prev>← 上一页</button><span id=page>1 / 6</span><button id=next>下一页 →</button></div>
+<section id=scene class="scene soft"><div class=sun>☀️</div><div class=bunny></div><span class=tag id=who>橙粉色兔子妈妈 · 粉色糯米</span><h1 id=title>小兔子学刷牙</h1><div id=lines class=line>糯米，我们一起拿牙刷。</div></section>
+<div class=foot><button id=prev onclick="turn(-1)">← 上一页</button><span id=page>1 / 6</span><button id=next onclick="turn(1)">下一页 →</button></div>
 <p class=muted id=note>普通话朗读使用设备语音；点击「录音版本」可切换为同文案的真人录音。</p>
 <p class=muted id=status role=status></p>
 </main>
 <script>
+window.onerror=function(msg,src,line){
+  var d=document.getElementById('diag');
+  if(d){d.style.display='block';d.textContent='⚠️ 脚本错误：'+msg+'（第 '+line+' 行）';}
+};
 const $=x=>document.getElementById(x), topics={
   刷牙:['拿牙刷','挤一点牙膏','轻刷两分钟','吐掉泡泡','早晚都刷牙','一，牙膏挤一点；二，轻刷两分钟；三，泡泡吐干净。'],
   洗脸:['拿小毛巾','用温水打湿','轻擦额头和脸颊','擦擦下巴','把毛巾晾好','一，湿毛巾；二，轻擦脸；三，把毛巾晾好。'],
@@ -65,7 +67,7 @@ const titles=['小兔子学','准备好啦','轻轻做一做','快完成啦','�
 let i=0,firm=false,night=false,human=false,player,recorder,chunks=[];
 const recordings=new Map();
 
-// 如需随 HTML 附带真人录音，把 mp3/wav 转成 data URI 后按 "场景:主题:年龄索引:页码" 填入即可，例如：
+// 若要把真人录音随单文件一起发布，把音频转成 data URI 后按 "场景:主题:年龄索引:页码" 填入：
 // "soft:刷牙:1:0": "data:audio/mpeg;base64,..."
 const EMBEDDED_RECORDINGS={};
 const slot=(p=i,f=firm)=>`${f?'firm':'soft'}:${$('topic').value}:${$('age').selectedIndex}:${p}`;
@@ -102,6 +104,9 @@ function render(){
 }
 function bg(){$('scene').classList.toggle('night',night);$('day').textContent=night?'黑夜':'白天';document.querySelector('.sun').textContent=night?'☾':'☀️'}
 function setVoiceMode(value){stop();human=value;render()}
+function setScene(value){stop();firm=value;render()}
+function toggleDay(){night=!night;bg()}
+function turn(step){stop();i=Math.max(0,Math.min(5,i+step));render()}
 function setRecording(p,f,file){
   const k=key(p,f);
   if(recordings.has(k))URL.revokeObjectURL(recordings.get(k));
@@ -111,16 +116,7 @@ function pageOf(name,fallback){
   const m=name.match(/(?:^|[^0-9])([1-6])(?=$|[^0-9])/);
   return m?Number(m[1])-1:99+fallback;
 }
-
-for(const x of ['age','topic'])$(x).onchange=()=>{stop();i=0;render()};
-$('soft').onclick=()=>{stop();firm=false;render()};
-$('firm').onclick=()=>{stop();firm=true;render()};
-$('day').onclick=()=>{night=!night;bg()};
-$('voice').onclick=()=>setVoiceMode(!human);
-$('recording-version').onclick=()=>setVoiceMode(!human);
-$('prev').onclick=()=>{stop();i=Math.max(0,i-1);render()};
-$('next').onclick=()=>{stop();i=Math.min(5,i+1);render()};
-$('record').onchange=e=>{
+function importAudio(e){
   const files=[...e.target.files];if(!files.length)return;stop();
   if(files.length===1){
     setRecording(i,firm,files[0]);
@@ -129,26 +125,25 @@ $('record').onchange=e=>{
       .forEach(({f},n)=>setRecording(Math.min(5,n),firm,f));
   }
   e.target.value='';human=true;render();
-  $('status').textContent=`已导入 ${files.length} 段真人录音，点击「录音版本」后按页播放。`;
-};
-$('mic').onclick=async()=>{
+  $('status').textContent=`已导入 ${files.length} 段真人录音（仅保存在当前页面，刷新后需重新导入）；点击「录音版本」后播放。`;
+}
+function recordPage(){
   if(recorder?.state==='recording'){recorder.stop();return}
   if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){$('status').textContent='当前浏览器不支持麦克风录音，请使用「导入录音」。';return}
-  try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
     recorder=new MediaRecorder(stream);chunks=[];
     recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
     recorder.onstop=()=>{
       stream.getTracks().forEach(t=>t.stop());
       const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
-      setRecording(i,firm,current().text,blob);
+      setRecording(i,firm,blob);
       recorder=null;human=true;render();
-      $('status').textContent='已录制本段真人语音，点击「▶ 播放」试听。';
+      $('status').textContent='已录制本段真人语音（仅保存在当前页面），点击「▶ 播放」试听。';
     };
     recorder.start();render();$('status').textContent='正在录音，点击「⏹ 停止录制」完成。';
-  }catch(e){$('status').textContent='无法使用麦克风：'+e.message}
-};
-$('play').onclick=()=>{
+  }).catch(e=>{$('status').textContent='无法使用麦克风：'+e.message});
+}
+function playCurrent(){
   stop();
   if(human){
     const src=audioFor();
@@ -159,8 +154,10 @@ $('play').onclick=()=>{
     u.rate=firm?.95:.82;u.pitch=firm?.9:1.15;
     u.onerror=()=>{$('note').textContent='设备普通话语音暂不可用。'};speechSynthesis.speak(u);
   }
-};
+}
+$('age').onchange=$('topic').onchange=()=>{stop();i=0;render()};
 render();bg();
+$('diag').style.display='none';
 </script>
 </body>
 </html>
